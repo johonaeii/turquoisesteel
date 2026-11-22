@@ -1,6 +1,17 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  plugins: [react()]
+  plugins: [react()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, "index.html"),
+        thanks: resolve(__dirname, "thank-you.html"),
+        booking: resolve(__dirname, "booking/index.html"),
+        bookingThanks: resolve(__dirname, "booking/thanks/index.html")
+      }
+    }
+  }
 });
