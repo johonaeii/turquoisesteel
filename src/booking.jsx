@@ -1,10 +1,5 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 import BookingPage from "./BookingPage";
+import { mount } from "./mount";
 import "./style.css";
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <BookingPage />
-  </StrictMode>
-);
+mount(<BookingPage />);
