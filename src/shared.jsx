@@ -280,7 +280,13 @@ export function SiteNav() {
 }
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  // Start from the build year so the pre-rendered HTML and the first browser render match, then switch
+  // to the visitor's year (they differ only when the site was last built in an earlier year).
+  const [year, setYear] = useState(__BUILD_YEAR__);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="footer">

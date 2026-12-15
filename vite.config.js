@@ -19,7 +19,8 @@ function listPressFiles() {
 export default defineConfig({
   plugins: [react()],
   define: {
-    __PRESS_FILES_PRESENT__: JSON.stringify(listPressFiles())
+    __PRESS_FILES_PRESENT__: JSON.stringify(listPressFiles()),
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear())
   },
   build: {
     rollupOptions: {
