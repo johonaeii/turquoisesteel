@@ -1,14 +1,42 @@
 # NEEDS
 
-Every `[[NEEDS: …]]` placeholder on the site, and other missing content. **Band** = Turquoise Steel / John Harvey. **Jona** = developer.
+Facts and files the site is still missing. Nothing here shows on the site as a placeholder: until it arrives, the
+related item is hidden or the existing copy stays. On/off answers (fee range, lineup, travel radius, signup perk,
+what to share by email) are in [`PENDING.md`](PENDING.md).
 
-| Placeholder | File | What's missing | Who provides |
+**Band** = Turquoise Steel / John Harvey. **Jona** = developer.
+
+## Shows to confirm before they are listed
+
+Recently played lists only verified shows ([`src/data/past-shows.json`](src/data/past-shows.json)). These are held back
+until the band confirms the details:
+
+| Show | What we have | What's needed | Who |
 | --- | --- | --- | --- |
-| `[[NEEDS: more past shows]]` | `src/shared.jsx` (`RecentlyPlayed`, shown on home and `/booking/`), data in `data/past-shows.json` | Notable past shows that aren't on Bandsintown (venue, city, date). Bandsintown dates fill in automatically. | Band |
-| `[[NEEDS: share image]]` | `index.html`, `thank-you.html`, `booking/index.html`, `booking/thanks/index.html` (HTML comments in `<head>`) | A 1200×630 JPG for link previews. Save as `public/images/share.jpg`, then add the `og:image` and `twitter:image` tags shown in the comment. | Band supplies photo/art, Jona adds it |
-| Updated cover art (not a placeholder) | `public/images/homeland-poster.png` | The cover still says "Coming 2/20/26", and the file looks like a cropped screenshot. Needs a clean, final square cover. After replacing it, regenerate the `homeland-poster-*.webp` copies. | Band |
-| `[[NEEDS: Bands of Enchantment performance video URL]]` | `src/BookingPage.jsx` (`BOOKING_VIDEO_ID`) | YouTube link to the Bands of Enchantment performance. Only the video ID is needed (the part after `v=`). | Band supplies link, Jona adds it |
-| `[[NEEDS: lineup size]]` | `src/BookingPage.jsx` (`QUICK_FACTS`) | How many musicians perform (and whether smaller configurations are available). | Band |
-| `[[NEEDS: travel radius]]` | `src/BookingPage.jsx` (`QUICK_FACTS`) | How far the band will travel. The site currently says only "Southwest and regional routing". | Band |
-| `[[NEEDS: file]]` × 5 | `src/BookingPage.jsx` (`PRESS_FILES`) | One-sheet PDF, hi-res press photos (ZIP), logo files (ZIP), stage plot PDF, and tech rider PDF. Upload them to `public/press/` using the filenames in `PRESS_FILES`, then set `available: true`. | Band supplies files, Jona uploads |
-| `[[NEEDS: confirm ranges with band]]` | `src/BookingPage.jsx` (`BUDGET_RANGES`) | The budget ranges to offer in the booking form's dropdown. "Prefer to discuss" stays as an option. | Band |
+| Oct 11, 2026, "JUNO", with Znora, 1501 1st St NW, Albuquerque | Band's own Bandsintown listing only; the venue name is unclear | Venue name, and OK to list | Band |
+| Grace Bowers support slot, Lensic 360, Santa Fe | A Facebook search snippet only | Date, and OK to list | Band |
+| "JUNO Presents: Chris Duarte Live!" | A Facebook search snippet only | Date, venue, and OK to list | Band |
+| 20th Annual CrawDaddy Blues Fest, Madrid, NM | Listed as "May 2026": Bandsintown says May 16, the festival listing says Sunday May 17 | The actual day | Band |
+| Notable 2024–2025 shows | Bandsintown now returns only about 12 months of history | Date, event or venue, city | Band |
+
+To add a confirmed show, add an entry to `src/data/past-shows.json` in date order (newest first), with `date`
+(`YYYY-MM-DD`, or `YYYY-MM` if only the month is known), `display`, `city` and `source` (where the fact comes from; not
+shown on the site).
+
+## Files
+
+| Item | Where it goes | What's missing | Who |
+| --- | --- | --- | --- |
+| Press-kit downloads (one-sheet PDF, press photos ZIP, logo ZIP, stage plot PDF, tech rider PDF) | `public/press/`, using the file names in [`src/data/press-files.json`](src/data/press-files.json) | All five files. Each appears on `/booking/` automatically once its file is there; the section stays hidden while none exist. | Band supplies, Jona uploads |
+| Band photos | Drop originals in `incoming/photos/` (not committed); derived copies go in `public/images/` | No photo of the band exists on the site. Also needed: photographer credit and permission to use each photo, including as press downloads. | Band supplies, Jona adds |
+| Logo as a vector file (SVG, AI or EPS) | `public/press/` (logo ZIP) | Only a 512 px PNG exists | Band |
+| Link-preview (share) image | `public/images/` | A 1200×630 image. Being made in Phase 2 from an approved photo, or from the Homeland cover if no photo is approved. | Jona |
+| Final Homeland cover | `public/images/` | The current poster still says "Coming 2/20/26". Being replaced in Phase 3 with the official artwork from Apple Music. | Jona |
+| `/booking/` hero video | `BOOKING_VIDEO_ID` in `src/BookingPage.jsx` | Set in Phase 3 to a Whisky a Go Go live clip. The Bands of Enchantment performance can replace it once it's public and the band OKs it. | Band (link), Jona |
+
+## Bio facts not yet confirmed
+
+| Fact | Status | Who |
+| --- | --- | --- |
+| Year the band formed | A calendar listing says 2021; unconfirmed, so it is not used | Band |
+| Member names, roles, and how they're related | Not public on the site; only used if the family wants it | Band |
