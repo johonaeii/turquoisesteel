@@ -1,0 +1,7 @@
+[
+  { "label": "One-sheet", "format": "PDF", "file": "turquoise-steel-one-sheet.pdf" },
+  { "label": "Hi-res press photos", "format": "ZIP", "file": "turquoise-steel-press-photos.zip" },
+  { "label": "Logo", "format": "ZIP", "file": "turquoise-steel-logo.zip" },
+  { "label": "Stage plot", "format": "PDF", "file": "turquoise-steel-stage-plot.pdf" },
+  { "label": "Tech rider", "format": "PDF", "file": "turquoise-steel-tech-rider.pdf" }
+]

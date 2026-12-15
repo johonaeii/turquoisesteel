@@ -1,27 +1,22 @@
 import { useEffect, useState } from "react";
-
-const ARTIST_SPOTIFY_URL = "https://open.spotify.com/search/Turquoise%20Steel";
-const YOUTUBE_LIVE_URL = "https://www.youtube.com/watch?v=DOsFYZJGd3w";
-const CONTACT_EMAIL = "turquoisesteel505@gmail.com";
-
-const NAV_LINKS = [
-  { href: "#music", label: "Music", className: "nav__link" },
-  { href: "#video", label: "Video", className: "nav__link" },
-  { href: "#shows", label: "Shows", className: "nav__link" },
-  { href: "#booking", label: "Booking", className: "nav__link" },
-  { href: "#contact", label: "Contact", className: "nav__link" },
-  { href: "#booking", label: "Book a Show", className: "nav__cta" }
-];
-
-const SOCIAL_LINKS = [
-  { href: "https://www.instagram.com/turquoise_steel", label: "Instagram" },
-  { href: YOUTUBE_LIVE_URL, label: "YouTube" },
-  { href: ARTIST_SPOTIFY_URL, label: "Spotify" }
-];
-
-const BANDSINTOWN_URL = "https://www.bandsintown.com/a/15599939-turquoise-steel";
-const BANDSINTOWN_ARTIST_ID = "id_15599939";
-const BANDSINTOWN_API_BASE = `https://rest.bandsintown.com/artists/${BANDSINTOWN_ARTIST_ID}/events`;
+import {
+  ARTIST_SPOTIFY_URL,
+  YOUTUBE_LIVE_URL,
+  CONTACT_EMAIL,
+  BOOKING_HREF,
+  SOCIAL_LINKS,
+  BANDSINTOWN_URL,
+  formatDateRange,
+  POSTER_WEBP,
+  LOGO_WEBP,
+  LOGO_SMALL,
+  Picture,
+  RecentlyPlayed,
+  SectionIntro,
+  SiteNav,
+  Footer,
+  fetchBandsintownEvents
+} from "./shared";
 
 const HERO_PILLS = [
   { label: "Home base", value: "Albuquerque, NM" },
@@ -68,57 +63,6 @@ const BOOKING_POINTS = [
   "Direct communication for availability, routing, technical details, and event coordination."
 ];
 
-const MOBILE_MENU_QUERY = "(max-width: 900px)";
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric"
-});
-
-const MONTH_DAY_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric"
-});
-
-const DAY_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  day: "numeric"
-});
-
-function getBandsintownAppId() {
-  if (typeof window === "undefined" || !window.location.hostname) {
-    return "js_turquoisesteel.com";
-  }
-
-  return `js_${window.location.hostname}`;
-}
-
-function parseDateOnly(value) {
-  const [year, month, day] = value.slice(0, 10).split("-").map(Number);
-  return new Date(year, month - 1, day);
-}
-
-function formatDateRange(startValue, endValue = startValue) {
-  const start = parseDateOnly(startValue);
-  const end = parseDateOnly(endValue || startValue);
-
-  if (start.getTime() === end.getTime()) {
-    return DATE_FORMATTER.format(start);
-  }
-
-  const sameMonth = start.getMonth() === end.getMonth();
-  const sameYear = start.getFullYear() === end.getFullYear();
-
-  if (sameMonth && sameYear) {
-    return `${MONTH_DAY_FORMATTER.format(start)}-${DAY_FORMATTER.format(end)}, ${start.getFullYear()}`;
-  }
-
-  if (sameYear) {
-    return `${MONTH_DAY_FORMATTER.format(start)} - ${DATE_FORMATTER.format(end)}`;
-  }
-
-  return `${DATE_FORMATTER.format(start)} - ${DATE_FORMATTER.format(end)}`;
-}
-
 function normalizeBandsintownEvent(event) {
   const startDate = event.festival_start_date || event.starts_at || event.datetime;
   const endDate = event.festival_end_date || event.ends_at || startDate;
@@ -134,230 +78,58 @@ function normalizeBandsintownEvent(event) {
   };
 }
 
-function SectionIntro({ eyebrow, title, description, align = "left" }) {
-  return (
-    <div className={`section__head${align === "center" ? " section__head--center" : ""}`}>
-      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-      <h2 className="h2">{title}</h2>
-      {description ? <p className="p">{description}</p> : null}
-    </div>
-  );
-}
+const SHOWS_PREVIEW_LIMIT = 6;
 
-function BandsintownTourDates() {
+// Starts empty (the Recently played view) and only changes if Bandsintown returns upcoming dates.
+function useUpcomingShows() {
   const [shows, setShows] = useState([]);
-  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     const controller = new AbortController();
-    const params = new URLSearchParams({
-      app_id: getBandsintownAppId(),
-      date: "upcoming"
-    });
 
-    async function loadTourDates() {
-      try {
-        const response = await fetch(`${BANDSINTOWN_API_BASE}?${params.toString()}`, {
-          headers: { Accept: "application/json" },
-          signal: controller.signal
-        });
-
-        if (!response.ok) {
-          throw new Error(`Bandsintown returned ${response.status}`);
-        }
-
-        const data = await response.json();
-        const normalizedShows = Array.isArray(data) ? data.map(normalizeBandsintownEvent) : [];
-
+    fetchBandsintownEvents("upcoming", controller.signal)
+      .then((data) => {
         if (!controller.signal.aborted) {
-          setShows(normalizedShows);
-          setStatus("ready");
+          setShows(data.map(normalizeBandsintownEvent));
         }
-      } catch (error) {
+      })
+      .catch((error) => {
         if (!controller.signal.aborted) {
           console.error("Unable to load Bandsintown tour dates", error);
-          setStatus("error");
         }
-      }
-    }
-
-    loadTourDates();
+      });
 
     return () => controller.abort();
   }, []);
 
-  if (status === "loading") {
-    return (
-      <ul className="shows" aria-live="polite" aria-label="Show dates">
-        <li className="show show--status">Loading official tour dates from Bandsintown...</li>
-      </ul>
-    );
-  }
-
-  if (status === "error") {
-    return (
-      <div className="showsFallback" aria-live="polite">
-        <p className="p p--muted">Tour dates could not load from Bandsintown right now.</p>
-        <a className="btn btn--small btn--ghost" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
-          View full calendar
-        </a>
-      </div>
-    );
-  }
-
-  if (shows.length === 0) {
-    return (
-      <div className="showsFallback" aria-live="polite">
-        <p className="p p--muted">No upcoming Turquoise Steel dates are listed on Bandsintown right now.</p>
-        <a className="btn btn--small btn--ghost" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
-          Track future shows
-        </a>
-      </div>
-    );
-  }
-
-  return (
-    <ul className="shows" aria-live="polite" aria-label="Official Bandsintown show dates">
-      {shows.map((show) => (
-        <li key={show.id} className="show">
-          <div className="show__dateBlock">
-            <span className="show__date">{show.date}</span>
-            <span className="show__location">{show.location}</span>
-          </div>
-
-          <div className="show__details">
-            <span className="show__venue">{show.venue}</span>
-          </div>
-
-          <div className="show__right">
-            <a className="btn btn--small btn--ghost" href={show.tickets} target="_blank" rel="noopener noreferrer">
-              {show.cta}
-            </a>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
+  return shows;
 }
 
-function SiteNav() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isNavHidden, setIsNavHidden] = useState(false);
-  const [isMobileMenu, setIsMobileMenu] = useState(() => {
-    if (typeof window === "undefined") {
-      return false;
-    }
-
-    return window.matchMedia(MOBILE_MENU_QUERY).matches;
-  });
-
-  useEffect(() => {
-    let lastY = window.scrollY;
-    let ticking = false;
-
-    const onScroll = () => {
-      const y = window.scrollY;
-      const nearTop = y < 18;
-
-      if (nearTop) {
-        setIsNavHidden(false);
-      } else if (y > lastY + 6) {
-        setIsNavHidden(true);
-        setIsMenuOpen(false);
-      } else if (y < lastY - 6) {
-        setIsNavHidden(false);
-      }
-
-      lastY = y;
-      ticking = false;
-    };
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(onScroll);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(MOBILE_MENU_QUERY);
-
-    const syncMenuMode = () => {
-      setIsMobileMenu(mediaQuery.matches);
-
-      if (!mediaQuery.matches) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    syncMenuMode();
-
-    if (typeof mediaQuery.addEventListener === "function") {
-      mediaQuery.addEventListener("change", syncMenuMode);
-      return () => mediaQuery.removeEventListener("change", syncMenuMode);
-    }
-
-    mediaQuery.addListener(syncMenuMode);
-    return () => mediaQuery.removeListener(syncMenuMode);
-  }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.overflow = isMenuOpen && isMobileMenu ? "hidden" : "";
-
-    return () => {
-      root.style.overflow = "";
-    };
-  }, [isMenuOpen, isMobileMenu]);
-
-  const handleMenuClick = (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
-      setIsMenuOpen(false);
-    }
-  };
-
+function UpcomingShows({ shows }) {
   return (
-    <header className={`nav${isNavHidden ? " nav--hidden" : ""}`} role="banner">
-      <div className="nav__inner">
-        <a className="brand" href="#top" aria-label="Turquoise Steel Home">
-          <span className="brand__mark" aria-hidden="true">
-            <img src="/images/band-logo.png" width="512" height="512" alt="" decoding="async" />
-          </span>
-          <span className="brand__text">
-            <span className="brand__eyebrow">Desert blues from Navajo country</span>
-            <span className="brand__name">Turquoise Steel</span>
-          </span>
-        </a>
+    <div className="recentShows">
+      <h3 className="h3">Upcoming shows</h3>
+      <ul className="shows" aria-label="Official Bandsintown show dates">
+        {shows.map((show) => (
+          <li key={show.id} className="show">
+            <div className="show__dateBlock">
+              <span className="show__date">{show.date}</span>
+              <span className="show__location">{show.location}</span>
+            </div>
 
-        <button
-          className={`nav__toggle${isMenuOpen ? " is-open" : ""}`}
-          type="button"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-controls="navMenu"
-          aria-expanded={isMenuOpen}
-          onClick={() => setIsMenuOpen((value) => !value)}
-        >
-          <span className="nav__toggleBars" aria-hidden="true"></span>
-        </button>
+            <div className="show__details">
+              <span className="show__venue">{show.venue}</span>
+            </div>
 
-        <nav
-          className={`nav__menu${isMenuOpen ? " is-open" : ""}`}
-          id="navMenu"
-          aria-label="Primary"
-          onClick={handleMenuClick}
-        >
-          {NAV_LINKS.map((link) => (
-            <a key={`${link.href}-${link.label}`} className={link.className} href={link.href}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
+            <div className="show__right">
+              <a className="btn btn--small btn--ghost" href={show.tickets} target="_blank" rel="noopener noreferrer">
+                {show.cta}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -387,7 +159,7 @@ function HeroSection() {
                 Hear Homeland
               </a>
               <a className="btn btn--ghost" href="#shows">
-                See upcoming shows
+                See shows
               </a>
             </div>
 
@@ -419,14 +191,16 @@ function HeroSection() {
           <div className="hero__stack">
             <figure className="posterCard">
               <div className="posterCard__frame">
-                <img
+                <Picture
+                  webp={POSTER_WEBP}
+                  sizes="(max-width: 900px) min(100vw, 720px), 420px"
                   src="/images/homeland-poster.png"
                   alt="Turquoise Steel Homeland poster featuring a desert landscape, silver typography, and turquoise stone details."
                   className="posterCard__image"
                   width="812"
                   height="816"
                   loading="eager"
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="async"
                 />
               </div>
@@ -443,8 +217,9 @@ function HeroSection() {
 
             <article className="crestCard">
               <div className="crestCard__mark">
-                <img
-                  src="/images/band-logo.png"
+                <Picture
+                  webp={LOGO_WEBP}
+                  src={LOGO_SMALL}
                   alt="Turquoise Steel emblem with crossed hammers and feathers."
                   className="crestCard__logo"
                   width="512"
@@ -485,7 +260,9 @@ function MusicSection() {
         <article className="panel panel--feature musicFeature">
           <div className="musicFeature__art">
             <div className="musicFeature__poster">
-              <img
+              <Picture
+                webp={POSTER_WEBP}
+                sizes="(max-width: 900px) 420px, 360px"
                 src="/images/homeland-poster.png"
                 alt="Homeland poster art for Turquoise Steel."
                 width="812"
@@ -495,7 +272,8 @@ function MusicSection() {
               />
             </div>
             <div className="musicFeature__detail">
-              <img
+              <Picture
+                webp="/images/background-440.webp"
                 src="/images/background.jpg"
                 alt="Close-up of a guitar with turquoise and silver jewelry."
                 width="1440"
@@ -613,42 +391,71 @@ function VideoSection() {
 }
 
 function ShowsSection() {
+  const upcoming = useUpcomingShows();
+  const hasUpcoming = upcoming.length > 0;
+
   return (
     <section id="shows" className="section">
       <div className="container">
         <SectionIntro
           eyebrow="Shows"
           title="See Turquoise Steel live across the Southwest"
-          description="Catch the next show and head straight to the official ticket page for each date."
+          description={
+            hasUpcoming
+              ? "Catch the next show and head straight to the official ticket page for each date."
+              : "Recent stages, plus where to follow new dates as they're announced."
+          }
         />
 
         <div className="grid grid--shows">
           <div className="panel showsPanel">
-            <BandsintownTourDates />
+            {hasUpcoming ? (
+              <>
+                <UpcomingShows shows={upcoming} />
+                <RecentlyPlayed limit={SHOWS_PREVIEW_LIMIT} />
+              </>
+            ) : (
+              <RecentlyPlayed limit={SHOWS_PREVIEW_LIMIT}>
+                <a className="btn btn--primary" href={BOOKING_HREF}>
+                  Book Turquoise Steel
+                </a>
+                <a className="btn btn--ghost" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
+                  Track on Bandsintown
+                </a>
+              </RecentlyPlayed>
+            )}
           </div>
 
-          <aside className="panel panel--accent showsAside">
-            <p className="panel__eyebrow">Need more dates?</p>
-            <h3 className="h3">See the full calendar or reach out to book Turquoise Steel.</h3>
-            <p className="p p--muted">
-              Follow new dates, set reminders, and stay close to booking and announcement updates.
-            </p>
+          {hasUpcoming ? (
+            <aside className="panel panel--accent showsAside">
+              <p className="panel__eyebrow">Need more dates?</p>
+              <h3 className="h3">Follow new dates or book Turquoise Steel.</h3>
+              <p className="p p--muted">
+                Follow on Bandsintown for show reminders and official tickets as new dates are announced.
+              </p>
 
-            <div className="tagRow">
-              <span className="tag">Official tickets</span>
-              <span className="tag">Set reminders</span>
-              <span className="tag">Booking inquiries</span>
-            </div>
+              <div className="panel__actions">
+                <a className="btn btn--ghost" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
+                  Track on Bandsintown
+                </a>
+                <a className="btn btn--primary" href={BOOKING_HREF}>
+                  Book Turquoise Steel
+                </a>
+              </div>
+            </aside>
+          ) : (
+            <aside className="panel panel--accent showsAside">
+              <p className="panel__eyebrow">Next dates</p>
+              <h3 className="h3">Get new dates by email.</h3>
+              <p className="p p--muted">Show announcements and new music from Turquoise Steel.</p>
 
-            <div className="panel__actions">
-              <a className="btn btn--primary" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
-                View full calendar
-              </a>
-              <a className="btn btn--ghost" href="#contact">
-                Booking info
-              </a>
-            </div>
-          </aside>
+              <div className="panel__actions">
+                <a className="btn btn--secondary" href="#subscribe">
+                  Get updates
+                </a>
+              </div>
+            </aside>
+          )}
         </div>
       </div>
     </section>
@@ -694,7 +501,7 @@ function BookingSection() {
             </div>
 
             <div className="panel__actions">
-              <a className="btn btn--primary" href="#contact">
+              <a className="btn btn--primary" href={BOOKING_HREF}>
                 Book the band
               </a>
               <a className="btn btn--ghost" href={`mailto:${CONTACT_EMAIL}`}>
@@ -715,8 +522,9 @@ function SubscribeSection() {
         <div className="cta">
           <div className="cta__copy">
             <div className="cta__crest" aria-hidden="true">
-              <img
-                src="/images/band-logo.png"
+              <Picture
+                webp={LOGO_WEBP}
+                src={LOGO_SMALL}
                 alt=""
                 width="512"
                 height="512"
@@ -736,7 +544,7 @@ function SubscribeSection() {
             className="cta__form"
             name="newsletter"
             method="post"
-            action="/thank-you.html"
+            action="/newsletter/thanks/"
             data-netlify="true"
             netlify-honeypot="bot-field"
           >
@@ -784,7 +592,7 @@ function ContactSection() {
               className="form"
               name="contact"
               method="post"
-              action="/thank-you.html"
+              action="/contact/thanks/"
               data-netlify="true"
               netlify-honeypot="bot-field"
             >
@@ -849,30 +657,6 @@ function ContactSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  const year = new Date().getFullYear();
-
-  return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <div>
-          <p className="footer__title">Turquoise Steel</p>
-          <p className="footer__copy">
-            Copyright {year} Turquoise Steel. Navajo family blues-rock from Albuquerque, New Mexico.
-          </p>
-        </div>
-
-        <div className="footer__links">
-          <a href="#music">Music</a>
-          <a href="#shows">Shows</a>
-          <a href="#booking">Booking</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </div>
-    </footer>
   );
 }
 
