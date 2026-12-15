@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CONTACT_EMAIL, RecentlyPlayed, SectionIntro, SiteNav, Footer } from "./shared";
 import pending from "./data/pending.json";
+import pressFiles from "./data/press-files.json";
 
 // [[NEEDS: Bands of Enchantment performance video URL]] Paste the YouTube video ID here (the part after "v=").
 const BOOKING_VIDEO_ID = "";
@@ -19,14 +20,11 @@ const QUICK_FACTS = [
   { label: "Travel", value: pending.travelRadius ?? "Southwest and regional routing" }
 ].filter((fact) => fact.value);
 
-// Set `available: true` once the file is uploaded to public/press/.
-const PRESS_FILES = [
-  { label: "One-sheet", format: "PDF", href: "/press/turquoise-steel-one-sheet.pdf", available: false },
-  { label: "Hi-res press photos", format: "ZIP", href: "/press/turquoise-steel-press-photos.zip", available: false },
-  { label: "Logo", format: "ZIP", href: "/press/turquoise-steel-logo.zip", available: false },
-  { label: "Stage plot", format: "PDF", href: "/press/turquoise-steel-stage-plot.pdf", available: false },
-  { label: "Tech rider", format: "PDF", href: "/press/turquoise-steel-tech-rider.pdf", available: false }
-];
+// Only files that exist in public/press/ at build time are listed (see vite.config.js).
+const PRESS_FILES_PRESENT = new Set(__PRESS_FILES_PRESENT__);
+const PRESS_DOWNLOADS = pressFiles
+  .filter((item) => PRESS_FILES_PRESENT.has(item.file))
+  .map((item) => ({ ...item, href: `/press/${item.file}` }));
 
 const SHORT_BIO =
   "Turquoise Steel is a Navajo family blues-rock band from Albuquerque, New Mexico. The band blends blues, rock, soul, and Southwest storytelling into a live show suited to festivals, listening rooms, community stages, and late-night sets. Their current release, Homeland, brings together desert blues, road-tested songs, and the band's roots in Navajo country.";
@@ -94,9 +92,11 @@ function EpkHero() {
             <a className="btn btn--primary" href="#inquiry">
               Send a booking inquiry
             </a>
-            <a className="btn btn--ghost" href="#press">
-              Press kit downloads
-            </a>
+            {PRESS_DOWNLOADS.length ? (
+              <a className="btn btn--ghost" href="#press">
+                Press kit downloads
+              </a>
+            ) : null}
           </div>
         </div>
 
@@ -145,23 +145,23 @@ function RecentShows() {
 }
 
 function PressDownloads() {
+  if (PRESS_DOWNLOADS.length === 0) {
+    return null;
+  }
+
   return (
     <section id="press" className="section section--alt">
       <div className="container">
         <SectionIntro eyebrow="Press" title="Press kit downloads" />
         <ul className="pressList">
-          {PRESS_FILES.map((file) => (
-            <li key={file.label} className="pressList__item">
+          {PRESS_DOWNLOADS.map((file) => (
+            <li key={file.file} className="pressList__item">
               <span className="pressList__label">
                 {file.label} <span className="pressList__format">{file.format}</span>
               </span>
-              {file.available ? (
-                <a className="btn btn--small btn--ghost" href={file.href} download>
-                  Download
-                </a>
-              ) : (
-                <span className="needs">[[NEEDS: file]]</span>
-              )}
+              <a className="btn btn--small btn--ghost" href={file.href} download>
+                Download
+              </a>
             </li>
           ))}
         </ul>
