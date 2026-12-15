@@ -161,13 +161,8 @@ export function SectionIntro({ eyebrow, title, description, align = "left" }) {
 export function SiteNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isNavHidden, setIsNavHidden] = useState(false);
-  const [isMobileMenu, setIsMobileMenu] = useState(() => {
-    if (typeof window === "undefined") {
-      return false;
-    }
-
-    return window.matchMedia(MOBILE_MENU_QUERY).matches;
-  });
+  // Set after mount by the media-query effect below, so the first render is the same on server and client.
+  const [isMobileMenu, setIsMobileMenu] = useState(false);
 
   useEffect(() => {
     let lastY = window.scrollY;
