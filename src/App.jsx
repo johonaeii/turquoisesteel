@@ -37,6 +37,7 @@ const FEATURED_TRACKS = [
     description: "On the dirt, on the rez, on the road, on the run.",
     embedTitle: "Spotify embed for Navajo Outlaw",
     embedSrc: "https://open.spotify.com/embed/track/7Eks90sec4CaJCiD5kK1iG?utm_source=generator",
+    trackHref: "https://open.spotify.com/track/7Eks90sec4CaJCiD5kK1iG",
     primaryHref: "https://open.spotify.com/track/7Eks90sec4CaJCiD5kK1iG",
     primaryLabel: "Play on Spotify",
     secondaryHref: ARTIST_SPOTIFY_URL,
@@ -48,12 +49,33 @@ const FEATURED_TRACKS = [
     description: "Not knowing where you're going, but knowing you'll meet dirt and rez cars.",
     embedTitle: "Spotify embed for Hitchhiking Blues",
     embedSrc: "https://open.spotify.com/embed/track/6yDxt1kXjggMO4TFYxQfVi?utm_source=generator",
+    trackHref: "https://open.spotify.com/track/6yDxt1kXjggMO4TFYxQfVi",
     primaryHref: ARTIST_SPOTIFY_URL,
     primaryLabel: "Follow on Spotify",
     secondaryHref: "https://open.spotify.com/track/6yDxt1kXjggMO4TFYxQfVi",
     secondaryLabel: "Save this track"
   }
 ];
+
+// Third-party players load only in the browser. The pre-rendered HTML carries a plain link in the same
+// box (same classes, so the same size), and the iframe replaces it right after hydration.
+function EmbedFrame({ href, linkLabel, className, ...iframeProps }) {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return (
+      <a className={`${className} embed__link`} href={href} target="_blank" rel="noopener noreferrer">
+        {linkLabel}
+      </a>
+    );
+  }
+
+  return <iframe className={className} {...iframeProps}></iframe>;
+}
 
 const RELEASE_TAGS = ["Released February 20, 2026", "Southwest blues-rock", "Turquoise grit"];
 
@@ -319,14 +341,16 @@ function MusicSection() {
               <p className="p p--muted">{track.description}</p>
 
               <div className="embed">
-                <iframe
+                <EmbedFrame
+                  href={track.trackHref}
+                  linkLabel={`Listen to ${track.title} on Spotify`}
                   className="embed__frame embed__frame--spotify"
                   title={track.embedTitle}
                   src={track.embedSrc}
                   frameBorder="0"
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                   loading="lazy"
-                ></iframe>
+                />
               </div>
 
               <div className="panel__actions">
@@ -373,7 +397,9 @@ function VideoSection() {
 
         <article className="panel panel--wide panel--video">
           <div className="embed embed--video">
-            <iframe
+            <EmbedFrame
+              href={YOUTUBE_LIVE_URL}
+              linkLabel="Watch Turquoise Steel live on YouTube"
               className="embed__frame"
               src="https://www.youtube.com/embed/DOsFYZJGd3w"
               title="Turquoise Steel live video"
@@ -382,7 +408,7 @@ function VideoSection() {
               referrerPolicy="strict-origin-when-cross-origin"
               loading="lazy"
               allowFullScreen
-            ></iframe>
+            />
           </div>
         </article>
       </div>

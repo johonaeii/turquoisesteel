@@ -1063,6 +1063,23 @@ section[id] {
   height: 352px;
 }
 
+/* Plain link shown in the embed box before the player loads (and without JavaScript). */
+.embed__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--muted-strong);
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.embed__link:hover,
+.embed__link:focus-visible {
+  color: var(--turquoise);
+}
+
 .videoShell {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
