@@ -3,3 +3,4 @@ dist/
 .vite/
 .tools/
 .DS_Store
+incoming/
