@@ -78,68 +78,58 @@ function normalizeBandsintownEvent(event) {
   };
 }
 
-function BandsintownTourDates() {
+const SHOWS_PREVIEW_LIMIT = 6;
+
+// Starts empty (the Recently played view) and only changes if Bandsintown returns upcoming dates.
+function useUpcomingShows() {
   const [shows, setShows] = useState([]);
-  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function loadTourDates() {
-      try {
-        const data = await fetchBandsintownEvents("upcoming", controller.signal);
-        const normalizedShows = data.map(normalizeBandsintownEvent);
-
+    fetchBandsintownEvents("upcoming", controller.signal)
+      .then((data) => {
         if (!controller.signal.aborted) {
-          setShows(normalizedShows);
-          setStatus("ready");
+          setShows(data.map(normalizeBandsintownEvent));
         }
-      } catch (error) {
+      })
+      .catch((error) => {
         if (!controller.signal.aborted) {
           console.error("Unable to load Bandsintown tour dates", error);
-          setStatus("error");
         }
-      }
-    }
-
-    loadTourDates();
+      });
 
     return () => controller.abort();
   }, []);
 
-  if (status === "loading") {
-    return (
-      <ul className="shows" aria-live="polite" aria-label="Show dates">
-        <li className="show show--status">Loading official tour dates from Bandsintown...</li>
-      </ul>
-    );
-  }
+  return shows;
+}
 
-  if (status === "error" || shows.length === 0) {
-    return <RecentlyPlayed />;
-  }
-
+function UpcomingShows({ shows }) {
   return (
-    <ul className="shows" aria-live="polite" aria-label="Official Bandsintown show dates">
-      {shows.map((show) => (
-        <li key={show.id} className="show">
-          <div className="show__dateBlock">
-            <span className="show__date">{show.date}</span>
-            <span className="show__location">{show.location}</span>
-          </div>
+    <div className="recentShows">
+      <h3 className="h3">Upcoming shows</h3>
+      <ul className="shows" aria-label="Official Bandsintown show dates">
+        {shows.map((show) => (
+          <li key={show.id} className="show">
+            <div className="show__dateBlock">
+              <span className="show__date">{show.date}</span>
+              <span className="show__location">{show.location}</span>
+            </div>
 
-          <div className="show__details">
-            <span className="show__venue">{show.venue}</span>
-          </div>
+            <div className="show__details">
+              <span className="show__venue">{show.venue}</span>
+            </div>
 
-          <div className="show__right">
-            <a className="btn btn--small btn--ghost" href={show.tickets} target="_blank" rel="noopener noreferrer">
-              {show.cta}
-            </a>
-          </div>
-        </li>
-      ))}
-    </ul>
+            <div className="show__right">
+              <a className="btn btn--small btn--ghost" href={show.tickets} target="_blank" rel="noopener noreferrer">
+                {show.cta}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -169,7 +159,7 @@ function HeroSection() {
                 Hear Homeland
               </a>
               <a className="btn btn--ghost" href="#shows">
-                See upcoming shows
+                See shows
               </a>
             </div>
 
@@ -401,36 +391,71 @@ function VideoSection() {
 }
 
 function ShowsSection() {
+  const upcoming = useUpcomingShows();
+  const hasUpcoming = upcoming.length > 0;
+
   return (
     <section id="shows" className="section">
       <div className="container">
         <SectionIntro
           eyebrow="Shows"
           title="See Turquoise Steel live across the Southwest"
-          description="Catch the next show and head straight to the official ticket page for each date."
+          description={
+            hasUpcoming
+              ? "Catch the next show and head straight to the official ticket page for each date."
+              : "Recent stages, plus where to follow new dates as they're announced."
+          }
         />
 
         <div className="grid grid--shows">
           <div className="panel showsPanel">
-            <BandsintownTourDates />
+            {hasUpcoming ? (
+              <>
+                <UpcomingShows shows={upcoming} />
+                <RecentlyPlayed limit={SHOWS_PREVIEW_LIMIT} />
+              </>
+            ) : (
+              <RecentlyPlayed limit={SHOWS_PREVIEW_LIMIT}>
+                <a className="btn btn--primary" href={BOOKING_HREF}>
+                  Book Turquoise Steel
+                </a>
+                <a className="btn btn--ghost" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
+                  Track on Bandsintown
+                </a>
+              </RecentlyPlayed>
+            )}
           </div>
 
-          <aside className="panel panel--accent showsAside">
-            <p className="panel__eyebrow">Need more dates?</p>
-            <h3 className="h3">Follow new dates or book Turquoise Steel.</h3>
-            <p className="p p--muted">
-              Follow on Bandsintown for show reminders and official tickets as new dates are announced.
-            </p>
+          {hasUpcoming ? (
+            <aside className="panel panel--accent showsAside">
+              <p className="panel__eyebrow">Need more dates?</p>
+              <h3 className="h3">Follow new dates or book Turquoise Steel.</h3>
+              <p className="p p--muted">
+                Follow on Bandsintown for show reminders and official tickets as new dates are announced.
+              </p>
 
-            <div className="panel__actions">
-              <a className="btn btn--ghost" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
-                Follow on Bandsintown
-              </a>
-              <a className="btn btn--primary" href={BOOKING_HREF}>
-                Book the Band
-              </a>
-            </div>
-          </aside>
+              <div className="panel__actions">
+                <a className="btn btn--ghost" href={BANDSINTOWN_URL} target="_blank" rel="noopener noreferrer">
+                  Track on Bandsintown
+                </a>
+                <a className="btn btn--primary" href={BOOKING_HREF}>
+                  Book Turquoise Steel
+                </a>
+              </div>
+            </aside>
+          ) : (
+            <aside className="panel panel--accent showsAside">
+              <p className="panel__eyebrow">Next dates</p>
+              <h3 className="h3">Get new dates by email.</h3>
+              <p className="p p--muted">Show announcements and new music from Turquoise Steel.</p>
+
+              <div className="panel__actions">
+                <a className="btn btn--secondary" href="#subscribe">
+                  Get updates
+                </a>
+              </div>
+            </aside>
+          )}
         </div>
       </div>
     </section>
