@@ -8,12 +8,14 @@ export const YOUTUBE_LIVE_URL = "https://www.youtube.com/watch?v=DOsFYZJGd3w";
 export const CONTACT_EMAIL = "turquoisesteel505@gmail.com";
 export const BOOKING_HREF = "/booking/";
 
+export const SIGNUP_HREF = "/#subscribe";
+
+// Contact lives in the footer and on /booking/, not in the main nav.
 export const NAV_LINKS = [
   { href: "/#music", label: "Music", className: "nav__link" },
-  { href: "/#video", label: "Video", className: "nav__link" },
   { href: "/#shows", label: "Shows", className: "nav__link" },
-  { href: "/#contact", label: "Contact", className: "nav__link" },
-  { href: BOOKING_HREF, label: "Book a Show", className: "nav__cta" }
+  { href: BOOKING_HREF, label: "Book", className: "nav__link" },
+  { href: SIGNUP_HREF, label: "Get updates", className: "nav__cta" }
 ];
 
 export const SOCIAL_LINKS = [
