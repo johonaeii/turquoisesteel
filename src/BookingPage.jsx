@@ -130,7 +130,11 @@ function RecentShows() {
       <div className="container">
         <SectionIntro eyebrow="Live history" title="Recently played" />
         <div className="panel">
-          <RecentlyPlayed ctaHref="#inquiry" heading={null} />
+          <RecentlyPlayed heading={null}>
+            <a className="btn btn--primary" href="#inquiry">
+              Book Turquoise Steel for your event
+            </a>
+          </RecentlyPlayed>
         </div>
       </div>
     </section>

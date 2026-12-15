@@ -1128,14 +1128,6 @@ section[id] {
   grid-template-columns: minmax(170px, 0.72fr) minmax(0, 1fr);
 }
 
-.show--placeholder {
-  grid-template-columns: 1fr;
-  border-style: dashed;
-  background: transparent;
-  color: var(--copper);
-  font-weight: 700;
-}
-
 .show__meta {
   display: block;
   margin-top: 4px;

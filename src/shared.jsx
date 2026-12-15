@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import localPastShows from "../data/past-shows.json";
+import pastShows from "./data/past-shows.json";
 
 export const ARTIST_SPOTIFY_URL = "https://open.spotify.com/artist/4ULJRHYFwd02rdOecRAa00";
 export const APPLE_MUSIC_URL = "https://music.apple.com/us/artist/turquoise-steel/1727025196";
@@ -41,6 +41,11 @@ export const MONTH_DAY_FORMATTER = new Intl.DateTimeFormat("en-US", {
 
 export const DAY_FORMATTER = new Intl.DateTimeFormat("en-US", {
   day: "numeric"
+});
+
+export const MONTH_YEAR_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric"
 });
 
 // Fixed to the production domain: Bandsintown returns no events for some app ids (e.g. js_localhost).
@@ -89,9 +94,6 @@ export function Picture({ webp, sizes, ...imgProps }) {
   );
 }
 
-export const RECENT_SHOWS_LIMIT = 8;
-export const ARTIST_NAME = "Turquoise Steel";
-
 export async function fetchBandsintownEvents(date, signal) {
   const params = new URLSearchParams({ app_id: getBandsintownAppId(), date });
   const response = await fetch(`${BANDSINTOWN_API_BASE}?${params.toString()}`, {
@@ -107,88 +109,39 @@ export async function fetchBandsintownEvents(date, signal) {
   return Array.isArray(data) ? data : [];
 }
 
-export function squashName(value) {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+// Past-show dates are "YYYY-MM-DD", or "YYYY-MM" when only the month is confirmed.
+export function formatShowDate(value) {
+  if (/^\d{4}-\d{2}$/.test(value)) {
+    const [year, month] = value.split("-").map(Number);
+    return MONTH_YEAR_FORMATTER.format(new Date(year, month - 1, 1));
+  }
+
+  return DATE_FORMATTER.format(parseDateOnly(value));
 }
 
-// The band enters the event name in Bandsintown's venue field, so it is used as the event title.
-export function normalizePastBandsintownEvent(event) {
-  const eventName = (event.title || event.venue?.name || `${ARTIST_NAME} live`).replace(/\s+/g, " ").trim();
-  const coBill = (event.lineup || []).filter(
-    (artist) => artist !== ARTIST_NAME && !squashName(eventName).includes(squashName(artist))
-  );
-
-  return {
-    date: (event.starts_at || event.datetime).slice(0, 10),
-    event: eventName,
-    venue: "",
-    city: event.venue?.location || [event.venue?.city, event.venue?.region].filter(Boolean).join(", "),
-    coBill
-  };
-}
-
-// Local entries win over Bandsintown entries on the same date (they carry venue details).
-export function mergePastShows(localShows, bandsintownShows) {
-  const byDate = new Map();
-  bandsintownShows.forEach((show) => byDate.set(show.date, show));
-  localShows.forEach((show) => byDate.set(show.date, { coBill: [], ...show }));
-
-  return [...byDate.values()].sort((a, b) => b.date.localeCompare(a.date));
-}
-
-export function useRecentShows(limit = RECENT_SHOWS_LIMIT) {
-  const [bandsintownShows, setBandsintownShows] = useState([]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetchBandsintownEvents("past", controller.signal)
-      .then((events) => {
-        if (!controller.signal.aborted) {
-          setBandsintownShows(events.map(normalizePastBandsintownEvent));
-        }
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted) {
-          console.error("Unable to load past Bandsintown dates", error);
-        }
-      });
-
-    return () => controller.abort();
-  }, []);
-
-  return mergePastShows(localPastShows, bandsintownShows).slice(0, limit);
-}
-
-export function RecentlyPlayed({ limit, ctaHref = BOOKING_HREF, heading = "Recently played" }) {
-  const shows = useRecentShows(limit);
+// Recently played comes only from src/data/past-shows.json, in file order (newest first).
+export function RecentlyPlayed({ limit, heading = "Recently played", children }) {
+  const shows = limit ? pastShows.slice(0, limit) : pastShows;
 
   return (
     <div className="recentShows">
       {heading ? <h3 className="h3">{heading}</h3> : null}
       <ul className="shows" aria-label="Recently played shows">
         {shows.map((show) => (
-          <li key={`${show.date}-${show.event}`} className="show show--past">
+          <li key={`${show.date}-${show.display}`} className="show show--past">
             <div className="show__dateBlock">
-              <span className="show__date">{formatDateRange(show.date)}</span>
+              <span className="show__date">{formatShowDate(show.date)}</span>
               <span className="show__location">{show.city}</span>
             </div>
 
             <div className="show__details">
-              <span className="show__venue">{show.event}</span>
-              {show.venue ? <span className="show__meta">{show.venue}</span> : null}
-              {show.coBill.length ? <span className="show__meta">With {show.coBill.join(", ")}</span> : null}
+              <span className="show__venue">{show.display}</span>
             </div>
           </li>
         ))}
-        <li className="show show--placeholder">[[NEEDS: more past shows]]</li>
       </ul>
 
-      <div className="panel__actions">
-        <a className="btn btn--primary" href={ctaHref}>
-          Book Turquoise Steel for your event
-        </a>
-      </div>
+      {children ? <div className="panel__actions">{children}</div> : null}
     </div>
   );
 }
