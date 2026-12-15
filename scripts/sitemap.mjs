@@ -1,13 +1,11 @@
-// Writes dist/sitemap.xml listing the pages that belong in search results, with the build date (UTC) as
-// lastmod. Runs at the end of `npm run build`. Exits non-zero if a listed page wasn't built.
+// Writes dist/sitemap.xml listing the pages that belong in search results (scripts/pages.mjs), with the
+// build date (UTC) as lastmod. Runs at the end of `npm run build`. Exits non-zero if a listed page wasn't built.
 import { existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { INDEXABLE_PAGES as PAGES, SITE } from "./pages.mjs";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
-const SITE = "https://turquoisesteel.live";
-const PAGES = ["/", "/booking/"];
-
 const lastmod = new Date().toISOString().slice(0, 10);
 const missing = PAGES.filter((page) => !existsSync(resolve(ROOT, "dist", `.${page}`, "index.html")));
 
