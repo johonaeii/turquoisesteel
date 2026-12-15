@@ -146,7 +146,7 @@ function HeroSection() {
             <p className="kicker">Homeland era</p>
             <p className="hero__stamp">Navajo family blues-rock from Albuquerque</p>
             <h1 className="title">
-              <span>Turquoise</span>
+              <span>Turquoise</span>{" "}
               <span>Steel</span>
             </h1>
             <p className="subtitle">
