@@ -1459,19 +1459,24 @@ section[id] {
   border-color: transparent transparent transparent #16100c;
 }
 
-.videoFacade--placeholder {
+.epkHero__poster {
   display: grid;
-  place-items: center;
-  padding: 20px;
-  border-style: dashed;
-  cursor: default;
-  text-align: center;
+  gap: 12px;
+  justify-self: end;
+  width: min(100%, 440px);
+  margin: 0;
 }
 
-.needs,
-.videoFacade--placeholder span {
-  color: var(--copper);
-  font-weight: 700;
+.epkHero__poster img {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(220, 205, 186, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.epkHero__poster figcaption {
+  margin: 0;
 }
 
 .factGrid {
@@ -1560,6 +1565,10 @@ section[id] {
   .epkHero__layout,
   .factGrid {
     grid-template-columns: 1fr;
+  }
+
+  .epkHero__poster {
+    justify-self: start;
   }
 }
 

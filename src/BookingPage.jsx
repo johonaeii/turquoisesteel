@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { CONTACT_EMAIL, RecentlyPlayed, SectionIntro, SiteNav, Footer } from "./shared";
+import { CONTACT_EMAIL, POSTER_WEBP, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer } from "./shared";
 import pending from "./data/pending.json";
 import pressFiles from "./data/press-files.json";
 
-// [[NEEDS: Bands of Enchantment performance video URL]] Paste the YouTube video ID here (the part after "v=").
+// YouTube video ID for the hero (the part after "v="). While empty, the hero shows the Homeland poster.
 const BOOKING_VIDEO_ID = "";
+const BOOKING_VIDEO_LABEL = "Live at Bands of Enchantment";
 
 const PITCH =
   "Navajo family blues-rock from Albuquerque: blues, rock, soul, and Southwest storytelling in a live show suited to festivals, listening rooms, community stages, and late-night sets.";
@@ -41,14 +42,6 @@ const BUDGET_LABEL = "Budget or fee range (optional)";
 function VideoFacade({ videoId, title }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
-  if (!videoId) {
-    return (
-      <div className="videoFacade videoFacade--placeholder">
-        <span>[[NEEDS: Bands of Enchantment performance video URL]]</span>
-      </div>
-    );
-  }
-
   if (isPlaying) {
     return (
       <div className="videoFacade">
@@ -80,6 +73,32 @@ function VideoFacade({ videoId, title }) {
   );
 }
 
+function EpkHeroMedia() {
+  if (BOOKING_VIDEO_ID) {
+    return (
+      <div className="panel panel--wide panel--video">
+        <p className="panel__eyebrow">{BOOKING_VIDEO_LABEL}</p>
+        <VideoFacade videoId={BOOKING_VIDEO_ID} title={`Turquoise Steel: ${BOOKING_VIDEO_LABEL}`} />
+      </div>
+    );
+  }
+
+  return (
+    <figure className="epkHero__poster">
+      <Picture
+        webp={POSTER_WEBP}
+        sizes="(max-width: 900px) min(100vw - 40px, 440px), 440px"
+        src="/images/homeland-poster.png"
+        alt="Turquoise Steel Homeland poster featuring a desert landscape, silver typography, and turquoise stone details."
+        width="812"
+        height="816"
+        decoding="async"
+      />
+      <figcaption className="panel__eyebrow">Current release: Homeland</figcaption>
+    </figure>
+  );
+}
+
 function EpkHero() {
   return (
     <section className="section epkHero">
@@ -100,10 +119,7 @@ function EpkHero() {
           </div>
         </div>
 
-        <div className="panel panel--wide panel--video">
-          <p className="panel__eyebrow">Live at Bands of Enchantment</p>
-          <VideoFacade videoId={BOOKING_VIDEO_ID} title="Turquoise Steel live at Bands of Enchantment" />
-        </div>
+        <EpkHeroMedia />
       </div>
     </section>
   );
