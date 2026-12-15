@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CONTACT_EMAIL, RecentlyPlayed, SectionIntro, SiteNav, Footer } from "./shared";
+import pending from "./data/pending.json";
 
 // [[NEEDS: Bands of Enchantment performance video URL]] Paste the YouTube video ID here (the part after "v=").
 const BOOKING_VIDEO_ID = "";
@@ -34,7 +35,7 @@ const LONG_BIO = [
 ];
 
 const EVENT_TYPES = ["Festival", "Casino", "Venue/Bar", "Private Event", "Community/Cultural Event", "Other"];
-const BUDGET_RANGES = ["[[NEEDS: confirm ranges with band]]", "Prefer to discuss"];
+const BUDGET_LABEL = "Budget or fee range (optional)";
 
 // Loads the YouTube player only after a click; until then it is a static thumbnail.
 function VideoFacade({ videoId, title }) {
@@ -191,6 +192,34 @@ function Bio() {
   );
 }
 
+// P2-a: free text until the band's ranges are set in src/data/pending.json (budgetRanges).
+function BudgetField() {
+  const ranges = Array.isArray(pending.budgetRanges) ? pending.budgetRanges : [];
+
+  if (ranges.length === 0) {
+    return (
+      <div className="field">
+        <label htmlFor="bookingBudget">{BUDGET_LABEL}</label>
+        <input id="bookingBudget" name="budget" type="text" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="field">
+      <label htmlFor="bookingBudget">{BUDGET_LABEL}</label>
+      <select id="bookingBudget" name="budget" defaultValue="">
+        <option value="">Choose a range</option>
+        {[...ranges, "Prefer to discuss"].map((range) => (
+          <option key={range} value={range}>
+            {range}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 function InquiryForm() {
   return (
     <section id="inquiry" className="section section--alt">
@@ -256,19 +285,7 @@ function InquiryForm() {
                 <input id="bookingAudience" name="audience-size" type="text" inputMode="numeric" />
               </div>
 
-              <div className="field">
-                <label htmlFor="bookingBudget">Budget range</label>
-                <select id="bookingBudget" name="budget" defaultValue="">
-                  <option value="" disabled>
-                    Choose a range
-                  </option>
-                  {BUDGET_RANGES.map((range) => (
-                    <option key={range} value={range}>
-                      {range}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <BudgetField />
 
               <div className="field">
                 <label htmlFor="bookingEmail">Email</label>
