@@ -544,7 +544,7 @@ function SubscribeSection() {
             className="cta__form"
             name="newsletter"
             method="post"
-            action="/thank-you.html"
+            action="/newsletter/thanks/"
             data-netlify="true"
             netlify-honeypot="bot-field"
           >
@@ -592,7 +592,7 @@ function ContactSection() {
               className="form"
               name="contact"
               method="post"
-              action="/thank-you.html"
+              action="/contact/thanks/"
               data-netlify="true"
               netlify-honeypot="bot-field"
             >
