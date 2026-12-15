@@ -35,28 +35,59 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "MusicGroup",
-        "name": "Turquoise Steel",
-        "url": "https://turquoisesteel.live/",
-        "description": "Turquoise Steel is a Navajo family blues-rock band from Albuquerque bringing blues, soul, and Southwest storytelling to live stages across the region.",
-        "genre": ["Blues rock", "Blues", "Rock", "Soul"],
-        "logo": "https://turquoisesteel.live/images/band-logo.png",
-        "image": "https://turquoisesteel.live/images/band-logo.png",
-        "location": {
-          "@type": "Place",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Albuquerque",
-            "addressRegion": "NM",
-            "addressCountry": "US"
+        "@graph": [
+          {
+            "@type": "MusicGroup",
+            "@id": "https://turquoisesteel.live/#band",
+            "name": "Turquoise Steel",
+            "url": "https://turquoisesteel.live/",
+            "description": "Turquoise Steel is a Navajo family blues-rock band from Albuquerque bringing blues, soul, and Southwest storytelling to live stages across the region.",
+            "genre": [
+              "Blues rock",
+              "Blues",
+              "Rock",
+              "Soul"
+            ],
+            "image": "https://turquoisesteel.live/images/og/home.jpg",
+            "logo": "https://turquoisesteel.live/images/band-logo.png",
+            "foundingLocation": {
+              "@type": "Place",
+              "name": "Albuquerque, NM",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Albuquerque",
+                "addressRegion": "NM",
+                "addressCountry": "US"
+              }
+            },
+            "location": {
+              "@type": "Place",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Albuquerque",
+                "addressRegion": "NM",
+                "addressCountry": "US"
+              }
+            },
+            "sameAs": [
+              "https://www.instagram.com/turquoise_steel/",
+              "https://www.facebook.com/profile.php?id=61563268750591",
+              "https://www.youtube.com/@TurquoiseSteel",
+              "https://open.spotify.com/artist/4ULJRHYFwd02rdOecRAa00",
+              "https://music.apple.com/us/artist/turquoise-steel/1727025196",
+              "https://www.bandsintown.com/a/15599939-turquoise-steel"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://turquoisesteel.live/#website",
+            "url": "https://turquoisesteel.live/",
+            "name": "Turquoise Steel",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://turquoisesteel.live/#band"
+            }
           }
-        },
-        "sameAs": [
-          "https://www.instagram.com/turquoise_steel",
-          "https://www.youtube.com/@TurquoiseSteel",
-          "https://open.spotify.com/artist/4ULJRHYFwd02rdOecRAa00",
-          "https://music.apple.com/us/artist/turquoise-steel/1727025196",
-          "https://www.bandsintown.com/a/15599939-turquoise-steel"
         ]
       }
     </script>
