@@ -8,14 +8,16 @@ const BOOKING_VIDEO_ID = "";
 const PITCH =
   "Navajo family blues-rock from Albuquerque: blues, rock, soul, and Southwest storytelling in a live show suited to festivals, listening rooms, community stages, and late-night sets.";
 
+// P2-b (lineupSize) and P2-c (travelRadius) come from src/data/pending.json. A null value hides the
+// lineup row and keeps the existing travel copy.
 const QUICK_FACTS = [
-  { label: "Hometown", value: "Albuquerque, NM" },
-  { label: "Genre", value: "Blues-rock: blues, rock, soul, and Southwest storytelling" },
+  { label: "Home base", value: "Albuquerque, NM" },
+  { label: "Sound", value: "Blues-rock: blues, rock, soul, and Southwest storytelling" },
   { label: "Best fit", value: "Festivals, listening rooms, community stages, late-night sets" },
-  { label: "Lineup size", value: "[[NEEDS: lineup size]]", needs: true },
-  { label: "Set lengths", value: "45 to 90 minutes" },
-  { label: "Travel radius", value: "[[NEEDS: travel radius]]", needs: true }
-];
+  { label: "Lineup", value: pending.lineupSize },
+  { label: "Set length", value: "45 to 90 minutes" },
+  { label: "Travel", value: pending.travelRadius ?? "Southwest and regional routing" }
+].filter((fact) => fact.value);
 
 // Set `available: true` once the file is uploaded to public/press/.
 const PRESS_FILES = [
@@ -116,7 +118,7 @@ function QuickFacts() {
           {QUICK_FACTS.map((fact) => (
             <div key={fact.label} className="factGrid__item">
               <dt className="bookingCard__label">{fact.label}</dt>
-              <dd className={fact.needs ? "needs" : undefined}>{fact.value}</dd>
+              <dd>{fact.value}</dd>
             </div>
           ))}
         </dl>
