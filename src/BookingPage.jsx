@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CONTACT_EMAIL, POSTER_WEBP, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer, resolveFacts } from "./shared";
+import { CONTACT_EMAIL, COVER_IMAGE, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer, resolveFacts } from "./shared";
 import pending from "./data/pending.json";
 import pressFiles from "./data/press-files.json";
 import site from "./data/site.json";
@@ -66,15 +66,7 @@ function EpkHeroMedia() {
 
   return (
     <figure className="epkHero__poster">
-      <Picture
-        webp={POSTER_WEBP}
-        sizes="(max-width: 900px) min(100vw - 40px, 440px), 440px"
-        src="/images/homeland-poster.png"
-        alt="Turquoise Steel Homeland poster featuring a desert landscape, silver typography, and turquoise stone details."
-        width="812"
-        height="816"
-        decoding="async"
-      />
+      <Picture {...COVER_IMAGE} sizes="(max-width: 900px) min(100vw - 40px, 440px), 440px" decoding="async" />
       <figcaption className="panel__eyebrow">Current release: Homeland</figcaption>
     </figure>
   );

@@ -7,7 +7,7 @@ import {
   SOCIAL_LINKS,
   BANDSINTOWN_URL,
   formatDateRange,
-  POSTER_WEBP,
+  COVER_IMAGE,
   LOGO_WEBP,
   LOGO_SMALL,
   Picture,
@@ -166,13 +166,9 @@ function HeroSection() {
             <figure className="posterCard">
               <div className="posterCard__frame">
                 <Picture
-                  webp={POSTER_WEBP}
+                  {...COVER_IMAGE}
                   sizes="(max-width: 900px) min(100vw, 720px), 420px"
-                  src="/images/homeland-poster.png"
-                  alt="Turquoise Steel Homeland poster featuring a desert landscape, silver typography, and turquoise stone details."
                   className="posterCard__image"
-                  width="812"
-                  height="816"
                   loading="eager"
                   fetchpriority="high"
                   decoding="async"
@@ -232,12 +228,9 @@ function MusicSection() {
           <div className="musicFeature__art">
             <div className="musicFeature__poster">
               <Picture
-                webp={POSTER_WEBP}
+                {...COVER_IMAGE}
                 sizes="(max-width: 900px) 420px, 360px"
-                src="/images/homeland-poster.png"
-                alt="Homeland poster art for Turquoise Steel."
-                width="812"
-                height="816"
+                alt="Homeland album cover by Turquoise Steel."
                 loading="lazy"
                 decoding="async"
               />

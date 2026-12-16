@@ -91,14 +91,23 @@ export function formatDateRange(startValue, endValue = startValue) {
   return `${DATE_FORMATTER.format(start)} - ${DATE_FORMATTER.format(end)}`;
 }
 
-export const POSTER_WEBP = "/images/homeland-poster-480.webp 480w, /images/homeland-poster-812.webp 812w";
+// Official Homeland cover: the 1200 px JPEG from Apple, with AVIF and WebP copies at three widths.
+export const COVER_IMAGE = {
+  src: "/images/homeland-cover.jpg",
+  avif: "/images/homeland-cover-480.avif 480w, /images/homeland-cover-812.avif 812w, /images/homeland-cover-1200.avif 1200w",
+  webp: "/images/homeland-cover-480.webp 480w, /images/homeland-cover-812.webp 812w, /images/homeland-cover-1200.webp 1200w",
+  width: "1200",
+  height: "1200",
+  alt: "Homeland album cover by Turquoise Steel, with silver lettering, turquoise stones and a desert landscape."
+};
 export const LOGO_WEBP = "/images/band-logo-160.webp";
 export const LOGO_SMALL = "/images/band-logo-160.png";
 
-// WebP copies with the original file as the fallback <img>.
-export function Picture({ webp, sizes, ...imgProps }) {
+// AVIF (when given) and WebP copies, with the original file as the fallback <img>.
+export function Picture({ avif, webp, sizes, ...imgProps }) {
   return (
     <picture>
+      {avif ? <source type="image/avif" srcSet={avif} sizes={sizes} /> : null}
       <source type="image/webp" srcSet={webp} sizes={sizes} />
       <img {...imgProps} />
     </picture>
