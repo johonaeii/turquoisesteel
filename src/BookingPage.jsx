@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CONTACT_EMAIL, COVER_IMAGE, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer, resolveFacts } from "./shared";
+import { CONTACT_EMAIL, COVER_IMAGE, CURRENT_ALBUM, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer, resolveFacts } from "./shared";
 import pending from "./data/pending.json";
 import pressFiles from "./data/press-files.json";
 import site from "./data/site.json";
@@ -67,7 +67,7 @@ function EpkHeroMedia() {
   return (
     <figure className="epkHero__poster">
       <Picture {...COVER_IMAGE} sizes="(max-width: 900px) min(100vw - 40px, 440px), 440px" decoding="async" />
-      <figcaption className="panel__eyebrow">Current release: Homeland</figcaption>
+      <figcaption className="panel__eyebrow">Current album: {CURRENT_ALBUM.title}</figcaption>
     </figure>
   );
 }

@@ -9,7 +9,7 @@
       { "label": "Live sets", "value": "45 to 90 minutes" }
     ],
     "release": {
-      "label": "Current release",
+      "label": "Current album",
       "title": "Homeland",
       "text": "Homeland brings together desert blues, road-tested songs, and the band's roots in Navajo country."
     },
@@ -22,20 +22,16 @@
     "snapshot": {
       "eyebrow": "Band snapshot",
       "stamp": "Family-built sound with Southwest roots",
-      "facts": [
-        { "label": "Current release", "value": "Homeland" },
-        { "label": "Release date", "value": "February 20, 2026" },
-        { "label": "Routing", "value": "Southwest + regional" }
-      ]
+      "facts": [{ "label": "Routing", "value": "Southwest + regional" }]
     }
   },
   "music": {
     "feature": {
       "eyebrow": "Homeland era",
-      "stamp": "Current release",
+      "stamp": "Current album",
       "title": "Blues grit, rock drive, and Southwest storytelling.",
       "text": "Homeland captures the family chemistry, songwriting, and regional identity that define Turquoise Steel onstage.",
-      "tags": ["Released February 20, 2026", "Southwest blues-rock", "Turquoise grit"]
+      "tags": ["Southwest blues-rock", "Turquoise grit"]
     },
     "featuredTracks": [
       {
@@ -49,7 +45,7 @@
         ]
       },
       {
-        "eyebrow": "Latest single",
+        "eyebrow": "From Homeland",
         "title": "Hitchhiking Blues",
         "description": "Not knowing where you're going, but knowing you'll meet dirt and rez cars.",
         "spotifyTrack": "https://open.spotify.com/track/6yDxt1kXjggMO4TFYxQfVi",

@@ -1032,6 +1032,10 @@ section[id] {
   margin-top: 20px;
 }
 
+.releasesPanel {
+  margin-top: 20px;
+}
+
 .embed {
   margin-top: 20px;
   overflow: hidden;
@@ -1847,6 +1851,11 @@ section[id] {
   .show__right,
   .show__right .btn {
     width: 100%;
+  }
+
+  /* Release rows link out to a streaming page; a natural-width button keeps the list short. */
+  .releasesPanel .show__right .btn {
+    width: auto;
   }
 
   .cta__form {

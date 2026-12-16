@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import site from "./data/site.json";
 import {
   ARTIST_SPOTIFY_URL,
+  APPLE_MUSIC_URL,
   CONTACT_EMAIL,
+  CURRENT_ALBUM,
+  LATEST_RELEASE,
+  RELEASES,
+  formatShowDate,
   BOOKING_HREF,
   SOCIAL_LINKS,
   BANDSINTOWN_URL,
@@ -21,6 +26,63 @@ import {
 } from "./shared";
 
 const { hero, music, video, homeBooking } = site;
+
+const RELEASES_PREVIEW_LIMIT = 4;
+
+// The current album and the latest release come from src/data/releases.json; the rest is site.json copy.
+const SNAPSHOT_FACTS = [
+  { label: "Current album", value: CURRENT_ALBUM.title },
+  { label: "Latest release", value: LATEST_RELEASE.title },
+  ...hero.snapshot.facts
+];
+const ALBUM_TAGS = [`Released ${formatShowDate(CURRENT_ALBUM.date)}`, ...music.feature.tags];
+
+function ReleaseList() {
+  return (
+    <div className="recentShows">
+      <h3 className="h3">Releases</h3>
+      <ul className="shows" aria-label="Turquoise Steel releases, newest first">
+        {RELEASES.slice(0, RELEASES_PREVIEW_LIMIT).map((release) => (
+          <li key={`${release.date}-${release.title}`} className="show">
+            <div className="show__dateBlock">
+              <span className="show__date">{formatShowDate(release.date)}</span>
+              <span className="show__location">
+                {release.type}
+                {release.tracks ? `, ${release.tracks} tracks` : ""}
+              </span>
+            </div>
+
+            <div className="show__details">
+              <span className="show__venue">{release.title}</span>
+              {release === LATEST_RELEASE ? <span className="show__meta">Latest release</span> : null}
+            </div>
+
+            <div className="show__right">
+              <a
+                className="btn btn--small btn--ghost"
+                href={release.links.spotify || release.links.appleMusic}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${release.title} on ${release.links.spotify ? "Spotify" : "Apple Music"}`}
+              >
+                {release.links.spotify ? "Spotify" : "Apple Music"}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className="panel__actions">
+        <a className="btn btn--secondary" href={ARTIST_SPOTIFY_URL} target="_blank" rel="noopener noreferrer">
+          All releases on Spotify
+        </a>
+        <a className="btn btn--ghost" href={APPLE_MUSIC_URL} target="_blank" rel="noopener noreferrer">
+          All releases on Apple Music
+        </a>
+      </div>
+    </div>
+  );
+}
 
 // Third-party players load only in the browser. The pre-rendered HTML carries a plain link in the same
 // box (same classes, so the same size), and the iframe replaces it right after hydration.
@@ -198,7 +260,7 @@ function HeroSection() {
                 <p className="panel__eyebrow">{hero.snapshot.eyebrow}</p>
                 <p className="crestCard__stamp">{hero.snapshot.stamp}</p>
                 <div className="hero__facts">
-                  {hero.snapshot.facts.map((fact) => (
+                  {SNAPSHOT_FACTS.map((fact) => (
                     <div key={fact.label} className="statCard">
                       <span className="statCard__label">{fact.label}</span>
                       <strong className="statCard__value">{fact.value}</strong>
@@ -255,7 +317,7 @@ function MusicSection() {
             <p className="p p--muted">{music.feature.text}</p>
 
             <div className="tagRow">
-              {music.feature.tags.map((tag) => (
+              {ALBUM_TAGS.map((tag) => (
                 <span key={tag} className="tag">
                   {tag}
                 </span>
@@ -309,6 +371,10 @@ function MusicSection() {
             </article>
           ))}
         </div>
+
+        <article className="panel releasesPanel">
+          <ReleaseList />
+        </article>
       </div>
     </section>
   );

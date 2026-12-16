@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Hogan Fire (Live)",
+    "date": "2026-07-24",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/hogan-fire-live-single/6792845031"
+    }
+  },
+  {
+    "title": "Soul Dimension (Live)",
+    "date": "2026-06-05",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/soul-dimension-live-single/6774780479"
+    }
+  },
+  {
+    "title": "Hitchhiking Blues (Live)",
+    "date": "2026-04-10",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/hitchhiking-blues-live-single/1888527749"
+    }
+  },
+  {
+    "title": "Homeland",
+    "date": "2026-02-20",
+    "type": "Album",
+    "tracks": 9,
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/homeland/1874039527"
+    }
+  },
+  {
+    "title": "Hitchhiking Blues (feat. Sage Cornelius)",
+    "date": "2025-11-26",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/hitchhiking-blues-feat-sage-cornelius-single/1853172119"
+    }
+  },
+  {
+    "title": "Soul Dimension",
+    "date": "2025-10-17",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/soul-dimension-single/1843490369"
+    }
+  },
+  {
+    "title": "Next Big Thing (feat. Sage Cornelius)",
+    "date": "2025-09-19",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/next-big-thing-feat-sage-cornelius-single/1842585891"
+    }
+  },
+  {
+    "title": "Hogan Fire",
+    "date": "2025-04-25",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/hogan-fire-single/1809963088"
+    }
+  },
+  {
+    "title": "Boarding School Blues",
+    "date": "2024-10-11",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/boarding-school-blues-single/1771756475"
+    }
+  },
+  {
+    "title": "Scars of Steel",
+    "date": "2024-06-27",
+    "type": "EP",
+    "tracks": 4,
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/scars-of-steel-ep/1752579639"
+    }
+  },
+  {
+    "title": "Proper Disguise",
+    "date": "2024-02-01",
+    "type": "Single",
+    "links": {
+      "appleMusic": "https://music.apple.com/us/album/proper-disguise-single/1727026188"
+    }
+  }
+]

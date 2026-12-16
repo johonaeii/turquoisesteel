@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import links from "./data/links.json";
 import pastShows from "./data/past-shows.json";
 import pending from "./data/pending.json";
+import releaseData from "./data/releases.json";
 
 // Profile URLs and the contact address live in src/data/links.json.
 const { profiles } = links;
@@ -21,6 +22,12 @@ export const NAV_LINKS = [
   { href: BOOKING_HREF, label: "Book", className: "nav__link" },
   { href: SIGNUP_HREF, label: "Get updates", className: "nav__cta" }
 ];
+
+// Releases from src/data/releases.json, newest first. Each links to its Apple Music page; a release
+// without a verified Spotify URL links to the Spotify artist page instead.
+export const RELEASES = [...releaseData].sort((a, b) => b.date.localeCompare(a.date));
+export const LATEST_RELEASE = RELEASES[0];
+export const CURRENT_ALBUM = RELEASES.find((release) => release.type === "Album");
 
 // "Follow along" links, in the order listed in links.json.
 export const SOCIAL_LINKS = links.followAlong.map((key) => ({ href: profiles[key].url, label: profiles[key].label }));
