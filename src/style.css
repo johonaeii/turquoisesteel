@@ -1096,6 +1096,10 @@ section[id] {
   gap: 18px;
 }
 
+.videoShell + .videoShell {
+  margin-top: 24px;
+}
+
 .showsAside {
   display: grid;
   align-content: start;

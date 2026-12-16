@@ -3,6 +3,7 @@ import site from "./data/site.json";
 import {
   ARTIST_SPOTIFY_URL,
   APPLE_MUSIC_URL,
+  YOUTUBE_CHANNEL_URL,
   CONTACT_EMAIL,
   CURRENT_ALBUM,
   LATEST_RELEASE,
@@ -383,43 +384,52 @@ function MusicSection() {
 function VideoSection() {
   return (
     <section id="video" className="section section--alt">
-      <div className="container videoShell">
-        <div className="videoShell__copy">
-          <SectionIntro
-            eyebrow="Watch"
-            title="Watch Turquoise Steel live"
-            description="Get a feel for the band&apos;s musicianship and stage presence before the next show."
-          />
+      <div className="container">
+        {/* One row per clip in site.json: copy on the left, player on the right; the first row is the main clip. */}
+        {video.clips.map((clip, index) => (
+          <div key={clip.youtubeId} className="videoShell">
+            <div className="videoShell__copy">
+              {index === 0 ? (
+                <SectionIntro
+                  eyebrow="Watch"
+                  title="Watch Turquoise Steel live"
+                  description="Get a feel for the band&apos;s musicianship and stage presence before the next show."
+                />
+              ) : null}
 
-          <div className="panel panel--soft">
-            <p className="panel__eyebrow">{video.eyebrow}</p>
-            <h3 className="h3">{video.title}</h3>
-            <p className="p p--muted">{video.text}</p>
+              <div className="panel panel--soft">
+                <p className="panel__eyebrow">{clip.eyebrow}</p>
+                <h3 className="h3">{clip.title}</h3>
+                <p className="p p--muted">{clip.text}</p>
 
-            <div className="panel__actions">
-              <a className="btn btn--secondary" href={youtubeWatchUrl(video.youtubeId)} target="_blank" rel="noopener noreferrer">
-                Watch on YouTube
-              </a>
+                {index === 0 ? (
+                  <div className="panel__actions">
+                    <a className="btn btn--secondary" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+                      More videos on YouTube
+                    </a>
+                  </div>
+                ) : null}
+              </div>
             </div>
-          </div>
-        </div>
 
-        <article className="panel panel--wide panel--video">
-          <div className="embed embed--video">
-            <EmbedFrame
-              href={youtubeWatchUrl(video.youtubeId)}
-              linkLabel={video.linkLabel}
-              className="embed__frame"
-              src={`https://www.youtube.com/embed/${video.youtubeId}`}
-              title={video.playerTitle}
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              loading="lazy"
-              allowFullScreen
-            />
+            <article className="panel panel--wide panel--video">
+              <div className="embed embed--video">
+                <EmbedFrame
+                  href={youtubeWatchUrl(clip.youtubeId)}
+                  linkLabel={`Watch “${clip.title}” on YouTube`}
+                  className="embed__frame"
+                  src={`https://www.youtube.com/embed/${clip.youtubeId}`}
+                  title={clip.title}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  loading="lazy"
+                  allowFullScreen
+                />
+              </div>
+            </article>
           </div>
-        </article>
+        ))}
       </div>
     </section>
   );

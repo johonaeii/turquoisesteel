@@ -57,12 +57,20 @@
     ]
   },
   "video": {
-    "eyebrow": "Latest clip",
-    "title": "Turquoise Steel live",
-    "text": "A recent performance clip showing the road-tested sound and live feel they bring to the room.",
-    "youtubeId": "DOsFYZJGd3w",
-    "playerTitle": "Turquoise Steel live video",
-    "linkLabel": "Watch Turquoise Steel live on YouTube"
+    "clips": [
+      {
+        "youtubeId": "npa-jppVxSU",
+        "eyebrow": "Live clip: Hogan Fire",
+        "title": "Live at the Whisky a Go Go, January 9, 2026",
+        "text": "A recent performance clip showing the road-tested sound and live feel they bring to the room."
+      },
+      {
+        "youtubeId": "DOsFYZJGd3w",
+        "eyebrow": "Music video",
+        "title": "Official music video: Boarding School Blues",
+        "text": "Boarding School Blues came out as a single on October 11, 2024, and is on Homeland."
+      }
+    ]
   },
   "homeBooking": {
     "points": [
@@ -78,7 +86,7 @@
   },
   "bookingPage": {
     "pitch": "Navajo family blues-rock from Albuquerque: blues, rock, soul, and Southwest storytelling in a live show suited to festivals, listening rooms, community stages, and late-night sets.",
-    "heroVideo": { "youtubeId": "", "label": "Live at Bands of Enchantment" },
+    "heroVideo": { "youtubeId": "npa-jppVxSU", "label": "Live at the Whisky a Go Go, January 9, 2026" },
     "quickFacts": [
       { "label": "Home base", "value": "Albuquerque, NM" },
       { "label": "Sound", "value": "Blues-rock: blues, rock, soul, and Southwest storytelling" },

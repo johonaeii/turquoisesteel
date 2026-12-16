@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CONTACT_EMAIL, COVER_IMAGE, CURRENT_ALBUM, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer, resolveFacts } from "./shared";
+import { CONTACT_EMAIL, COVER_IMAGE, CURRENT_ALBUM, Picture, youtubeWatchUrl, RecentlyPlayed, SectionIntro, SiteNav, Footer, resolveFacts } from "./shared";
 import pending from "./data/pending.json";
 import pressFiles from "./data/press-files.json";
 import site from "./data/site.json";
@@ -19,7 +19,8 @@ const PRESS_DOWNLOADS = pressFiles
 const EVENT_TYPES = ["Festival", "Casino", "Venue/Bar", "Private Event", "Community/Cultural Event", "Other"];
 const BUDGET_LABEL = "Budget or fee range (optional)";
 
-// Loads the YouTube player only after a click; until then it is a static thumbnail.
+// Loads the YouTube player only after a click; until then it is a thumbnail. It is a link to the video on
+// YouTube, so it still works without JavaScript; with JavaScript the click plays the video in place.
 function VideoFacade({ videoId, title }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -40,17 +41,19 @@ function VideoFacade({ videoId, title }) {
   }
 
   return (
-    <button className="videoFacade" type="button" onClick={() => setIsPlaying(true)} aria-label={`Play video: ${title}`}>
-      <img
-        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-        alt=""
-        width="480"
-        height="360"
-        loading="lazy"
-        decoding="async"
-      />
+    <a
+      className="videoFacade"
+      href={youtubeWatchUrl(videoId)}
+      onClick={(event) => {
+        event.preventDefault();
+        setIsPlaying(true);
+      }}
+      aria-label={`Play video: ${title}`}
+    >
+      {/* maxresdefault is the 1280x720 frame; it exists for the current clip but not for every video. */}
+      <img src={`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`} alt="" width="1280" height="720" decoding="async" />
       <span className="videoFacade__play" aria-hidden="true"></span>
-    </button>
+    </a>
   );
 }
 
