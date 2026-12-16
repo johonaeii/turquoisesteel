@@ -30,9 +30,8 @@ shown on the site).
 | Press-kit downloads (one-sheet PDF, press photos ZIP, logo ZIP, stage plot PDF, tech rider PDF) | `public/press/`, using the file names in [`src/data/press-files.json`](src/data/press-files.json) | All five files. Each appears on `/booking/` automatically once its file is there; the section stays hidden while none exist. | Band supplies, Jona uploads |
 | Band photos | Drop originals in `incoming/photos/` (not committed); derived copies go in `public/images/` | No photo of the band exists on the site. Also needed: photographer credit and permission to use each photo, including as press downloads. | Band supplies, Jona adds |
 | Logo as a vector file (SVG, AI or EPS) | `public/press/` (logo ZIP) | Only a 512 px PNG exists | Band |
-| Link-preview (share) image | `public/images/` | A 1200×630 image. Being made in Phase 2 from an approved photo, or from the Homeland cover if no photo is approved. | Jona |
-| Final Homeland cover | `public/images/` | The current poster still says "Coming 2/20/26". Being replaced in Phase 3 with the official artwork from Apple Music. | Jona |
-| `/booking/` hero video | `BOOKING_VIDEO_ID` in `src/BookingPage.jsx` | Set in Phase 3 to a Whisky a Go Go live clip. The Bands of Enchantment performance can replace it once it's public and the band OKs it. | Band (link), Jona |
+| Link-preview (share) image from a band photo (optional) | `public/images/og/home.jpg` | The current image is made from the Homeland cover. A 1200×630 crop of an approved band photo can replace it. | Jona |
+| Bands of Enchantment video (optional) | `bookingPage.heroVideo.youtubeId` in [`src/data/site.json`](src/data/site.json) | The `/booking/` hero uses the Whisky a Go Go live clip. The KiMo Theatre taping can replace it once it's public and the band OKs it. | Band (link), Jona |
 
 ## Bio facts not yet confirmed
 
