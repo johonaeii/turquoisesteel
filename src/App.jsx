@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
+import site from "./data/site.json";
 import {
   ARTIST_SPOTIFY_URL,
-  YOUTUBE_LIVE_URL,
   CONTACT_EMAIL,
   BOOKING_HREF,
   SOCIAL_LINKS,
@@ -15,47 +15,12 @@ import {
   SectionIntro,
   SiteNav,
   Footer,
-  fetchBandsintownEvents
+  fetchBandsintownEvents,
+  resolveFacts,
+  youtubeWatchUrl
 } from "./shared";
 
-const HERO_PILLS = [
-  { label: "Home base", value: "Albuquerque, NM" },
-  { label: "Sound", value: "Blues, rock, soul, Southwest storytelling" },
-  { label: "Live sets", value: "45 to 90 minutes" }
-];
-
-const HERO_FACTS = [
-  { label: "Current release", value: "Homeland" },
-  { label: "Release date", value: "February 20, 2026" },
-  { label: "Routing", value: "Southwest + regional" }
-];
-
-const FEATURED_TRACKS = [
-  {
-    eyebrow: "Top track",
-    title: "Navajo Outlaw",
-    description: "On the dirt, on the rez, on the road, on the run.",
-    embedTitle: "Spotify embed for Navajo Outlaw",
-    embedSrc: "https://open.spotify.com/embed/track/7Eks90sec4CaJCiD5kK1iG?utm_source=generator",
-    trackHref: "https://open.spotify.com/track/7Eks90sec4CaJCiD5kK1iG",
-    primaryHref: "https://open.spotify.com/track/7Eks90sec4CaJCiD5kK1iG",
-    primaryLabel: "Play on Spotify",
-    secondaryHref: ARTIST_SPOTIFY_URL,
-    secondaryLabel: "Browse artist page"
-  },
-  {
-    eyebrow: "Latest single",
-    title: "Hitchhiking Blues",
-    description: "Not knowing where you're going, but knowing you'll meet dirt and rez cars.",
-    embedTitle: "Spotify embed for Hitchhiking Blues",
-    embedSrc: "https://open.spotify.com/embed/track/6yDxt1kXjggMO4TFYxQfVi?utm_source=generator",
-    trackHref: "https://open.spotify.com/track/6yDxt1kXjggMO4TFYxQfVi",
-    primaryHref: ARTIST_SPOTIFY_URL,
-    primaryLabel: "Follow on Spotify",
-    secondaryHref: "https://open.spotify.com/track/6yDxt1kXjggMO4TFYxQfVi",
-    secondaryLabel: "Save this track"
-  }
-];
+const { hero, music, video, homeBooking } = site;
 
 // Third-party players load only in the browser. The pre-rendered HTML carries a plain link in the same
 // box (same classes, so the same size), and the iframe replaces it right after hydration.
@@ -76,14 +41,6 @@ function EmbedFrame({ href, linkLabel, className, ...iframeProps }) {
 
   return <iframe className={className} {...iframeProps}></iframe>;
 }
-
-const RELEASE_TAGS = ["Released February 20, 2026", "Southwest blues-rock", "Turquoise grit"];
-
-const BOOKING_POINTS = [
-  "Navajo family band blending blues, rock, soul, and Southwest storytelling into a distinct live sound.",
-  "Flexible set times for festivals, listening rooms, community events, private events, and special programs.",
-  "Direct communication for availability, routing, technical details, and event coordination."
-];
 
 function normalizeBandsintownEvent(event) {
   const startDate = event.festival_start_date || event.starts_at || event.datetime;
@@ -165,16 +122,13 @@ function HeroSection() {
       <div className="container hero__content">
         <div className="hero__layout">
           <div className="hero__copy">
-            <p className="kicker">Homeland era</p>
-            <p className="hero__stamp">Navajo family blues-rock from Albuquerque</p>
+            <p className="kicker">{hero.kicker}</p>
+            <p className="hero__stamp">{hero.stamp}</p>
             <h1 className="title">
               <span>Turquoise</span>{" "}
               <span>Steel</span>
             </h1>
-            <p className="subtitle">
-              Turquoise Steel blends blues, rock, soul, and Southwest storytelling into a live show suited to festivals,
-              listening rooms, community stages, and late-night sets.
-            </p>
+            <p className="subtitle">{hero.subtitle}</p>
 
             <div className="hero__actions">
               <a className="btn btn--primary" href="#music">
@@ -186,7 +140,7 @@ function HeroSection() {
             </div>
 
             <ul className="hero__pills" aria-label="Band highlights">
-              {HERO_PILLS.map((pill) => (
+              {hero.pills.map((pill) => (
                 <li key={pill.label} className="hero__pill">
                   <span className="hero__pillLabel">{pill.label}</span>
                   <strong>{pill.value}</strong>
@@ -195,13 +149,11 @@ function HeroSection() {
             </ul>
 
             <div className="hero__release" role="note">
-              <p className="hero__releaseLabel">Current release</p>
+              <p className="hero__releaseLabel">{hero.release.label}</p>
               <div className="hero__releaseRow">
                 <div>
-                  <p className="hero__releaseTitle">Homeland</p>
-                  <p className="p p--muted">
-                    Homeland brings together desert blues, road-tested songs, and the band&apos;s roots in Navajo country.
-                  </p>
+                  <p className="hero__releaseTitle">{hero.release.title}</p>
+                  <p className="p p--muted">{hero.release.text}</p>
                 </div>
                 <a className="link link--arrow" href={ARTIST_SPOTIFY_URL} target="_blank" rel="noopener noreferrer">
                   Open artist page
@@ -227,13 +179,10 @@ function HeroSection() {
                 />
               </div>
               <figcaption className="posterCard__meta">
-                <p className="panel__eyebrow">Featured release</p>
-                <p className="posterCard__stamp">Homeland out now</p>
-                <h2 className="h3">A release built for long roads and live rooms.</h2>
-                <p className="p p--muted">
-                  Homeland carries the band&apos;s blues foundation, rock drive, and Southwest identity into a focused set of
-                  songs.
-                </p>
+                <p className="panel__eyebrow">{hero.poster.eyebrow}</p>
+                <p className="posterCard__stamp">{hero.poster.stamp}</p>
+                <h2 className="h3">{hero.poster.title}</h2>
+                <p className="p p--muted">{hero.poster.text}</p>
               </figcaption>
             </figure>
 
@@ -250,10 +199,10 @@ function HeroSection() {
                 />
               </div>
               <div className="crestCard__body">
-                <p className="panel__eyebrow">Band snapshot</p>
-                <p className="crestCard__stamp">Family-built sound with Southwest roots</p>
+                <p className="panel__eyebrow">{hero.snapshot.eyebrow}</p>
+                <p className="crestCard__stamp">{hero.snapshot.stamp}</p>
                 <div className="hero__facts">
-                  {HERO_FACTS.map((fact) => (
+                  {hero.snapshot.facts.map((fact) => (
                     <div key={fact.label} className="statCard">
                       <span className="statCard__label">{fact.label}</span>
                       <strong className="statCard__value">{fact.value}</strong>
@@ -307,15 +256,13 @@ function MusicSection() {
           </div>
 
           <div className="musicFeature__body">
-            <p className="panel__eyebrow">Homeland era</p>
-            <p className="posterCard__stamp">Current release</p>
-            <h3 className="h3">Blues grit, rock drive, and Southwest storytelling.</h3>
-            <p className="p p--muted">
-              Homeland captures the family chemistry, songwriting, and regional identity that define Turquoise Steel onstage.
-            </p>
+            <p className="panel__eyebrow">{music.feature.eyebrow}</p>
+            <p className="posterCard__stamp">{music.feature.stamp}</p>
+            <h3 className="h3">{music.feature.title}</h3>
+            <p className="p p--muted">{music.feature.text}</p>
 
             <div className="tagRow">
-              {RELEASE_TAGS.map((tag) => (
+              {music.feature.tags.map((tag) => (
                 <span key={tag} className="tag">
                   {tag}
                 </span>
@@ -334,7 +281,7 @@ function MusicSection() {
         </article>
 
         <div className="grid grid--2 trackGrid">
-          {FEATURED_TRACKS.map((track, index) => (
+          {music.featuredTracks.map((track, index) => (
             <article key={track.title} className={`panel${index === 1 ? " panel--tinted" : ""}`}>
               <p className="panel__eyebrow">{track.eyebrow}</p>
               <h3 className="h3">{track.title}</h3>
@@ -342,11 +289,11 @@ function MusicSection() {
 
               <div className="embed">
                 <EmbedFrame
-                  href={track.trackHref}
+                  href={track.spotifyTrack}
                   linkLabel={`Listen to ${track.title} on Spotify`}
                   className="embed__frame embed__frame--spotify"
-                  title={track.embedTitle}
-                  src={track.embedSrc}
+                  title={`Spotify embed for ${track.title}`}
+                  src={`${track.spotifyTrack.replace("/track/", "/embed/track/")}?utm_source=generator`}
                   frameBorder="0"
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                   loading="lazy"
@@ -354,12 +301,17 @@ function MusicSection() {
               </div>
 
               <div className="panel__actions">
-                <a className="btn btn--secondary" href={track.primaryHref} target="_blank" rel="noopener noreferrer">
-                  {track.primaryLabel}
-                </a>
-                <a className="btn btn--ghost" href={track.secondaryHref} target="_blank" rel="noopener noreferrer">
-                  {track.secondaryLabel}
-                </a>
+                {track.links.map((link, linkIndex) => (
+                  <a
+                    key={link.label}
+                    className={`btn ${linkIndex === 0 ? "btn--secondary" : "btn--ghost"}`}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label}
+                  </a>
+                ))}
               </div>
             </article>
           ))}
@@ -381,14 +333,12 @@ function VideoSection() {
           />
 
           <div className="panel panel--soft">
-            <p className="panel__eyebrow">Latest clip</p>
-            <h3 className="h3">Turquoise Steel live</h3>
-            <p className="p p--muted">
-              A recent performance clip showing the road-tested sound and live feel they bring to the room.
-            </p>
+            <p className="panel__eyebrow">{video.eyebrow}</p>
+            <h3 className="h3">{video.title}</h3>
+            <p className="p p--muted">{video.text}</p>
 
             <div className="panel__actions">
-              <a className="btn btn--secondary" href={YOUTUBE_LIVE_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn--secondary" href={youtubeWatchUrl(video.youtubeId)} target="_blank" rel="noopener noreferrer">
                 Watch on YouTube
               </a>
             </div>
@@ -398,11 +348,11 @@ function VideoSection() {
         <article className="panel panel--wide panel--video">
           <div className="embed embed--video">
             <EmbedFrame
-              href={YOUTUBE_LIVE_URL}
-              linkLabel="Watch Turquoise Steel live on YouTube"
+              href={youtubeWatchUrl(video.youtubeId)}
+              linkLabel={video.linkLabel}
               className="embed__frame"
-              src="https://www.youtube.com/embed/DOsFYZJGd3w"
-              title="Turquoise Steel live video"
+              src={`https://www.youtube.com/embed/${video.youtubeId}`}
+              title={video.playerTitle}
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -503,7 +453,7 @@ function BookingSection() {
             <p className="panel__eyebrow">Why promoters reach out</p>
             <h3 className="h3">A live show grounded in musicianship, family chemistry, and Southwest identity.</h3>
             <ul className="featureList">
-              {BOOKING_POINTS.map((point) => (
+              {homeBooking.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
@@ -512,18 +462,12 @@ function BookingSection() {
           <article className="panel panel--bronze bookingCard">
             <p className="panel__eyebrow">Quick facts</p>
             <div className="bookingCard__grid">
-              <div>
-                <span className="bookingCard__label">Travel</span>
-                <strong>Southwest and regional routing</strong>
-              </div>
-              <div>
-                <span className="bookingCard__label">Set length</span>
-                <strong>45 to 90 minutes</strong>
-              </div>
-              <div>
-                <span className="bookingCard__label">Best fit</span>
-                <strong>Festivals, listening rooms, community events</strong>
-              </div>
+              {resolveFacts(homeBooking.facts).map((fact) => (
+                <div key={fact.label}>
+                  <span className="bookingCard__label">{fact.label}</span>
+                  <strong>{fact.value}</strong>
+                </div>
+              ))}
             </div>
 
             <div className="panel__actions">

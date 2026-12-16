@@ -1,39 +1,20 @@
 import { useState } from "react";
-import { CONTACT_EMAIL, POSTER_WEBP, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer } from "./shared";
+import { CONTACT_EMAIL, POSTER_WEBP, Picture, RecentlyPlayed, SectionIntro, SiteNav, Footer, resolveFacts } from "./shared";
 import pending from "./data/pending.json";
 import pressFiles from "./data/press-files.json";
+import site from "./data/site.json";
 
-// YouTube video ID for the hero (the part after "v="). While empty, the hero shows the Homeland poster.
-const BOOKING_VIDEO_ID = "";
-const BOOKING_VIDEO_LABEL = "Live at Bands of Enchantment";
-
-const PITCH =
-  "Navajo family blues-rock from Albuquerque: blues, rock, soul, and Southwest storytelling in a live show suited to festivals, listening rooms, community stages, and late-night sets.";
-
-// P2-b (lineupSize) and P2-c (travelRadius) come from src/data/pending.json. A null value hides the
-// lineup row and keeps the existing travel copy.
-const QUICK_FACTS = [
-  { label: "Home base", value: "Albuquerque, NM" },
-  { label: "Sound", value: "Blues-rock: blues, rock, soul, and Southwest storytelling" },
-  { label: "Best fit", value: "Festivals, listening rooms, community stages, late-night sets" },
-  { label: "Lineup", value: pending.lineupSize },
-  { label: "Set length", value: "45 to 90 minutes" },
-  { label: "Travel", value: pending.travelRadius ?? "Southwest and regional routing" }
-].filter((fact) => fact.value);
+// Copy, quick facts, bios and the hero video live in src/data/site.json (bookingPage). The hero shows the
+// Homeland artwork while heroVideo.youtubeId is empty. P2-b (lineupSize) and P2-c (travelRadius) fill their
+// quick facts from src/data/pending.json once answered.
+const { pitch: PITCH, heroVideo, shortBio: SHORT_BIO, longBio: LONG_BIO } = site.bookingPage;
+const QUICK_FACTS = resolveFacts(site.bookingPage.quickFacts);
 
 // Only files that exist in public/press/ at build time are listed (see vite.config.js).
 const PRESS_FILES_PRESENT = new Set(__PRESS_FILES_PRESENT__);
 const PRESS_DOWNLOADS = pressFiles
   .filter((item) => PRESS_FILES_PRESENT.has(item.file))
   .map((item) => ({ ...item, href: `/press/${item.file}` }));
-
-const SHORT_BIO =
-  "Turquoise Steel is a Navajo family blues-rock band from Albuquerque, New Mexico. The band blends blues, rock, soul, and Southwest storytelling into a live show suited to festivals, listening rooms, community stages, and late-night sets. Their current release, Homeland, brings together desert blues, road-tested songs, and the band's roots in Navajo country.";
-
-const LONG_BIO = [
-  "Turquoise Steel is a Navajo family band from Albuquerque, New Mexico, blending blues, rock, soul, and Southwest storytelling into a distinct live sound. Their current release, Homeland, released February 20, 2026, brings together desert blues, road-tested songs, and the band's roots in Navajo country, capturing the family chemistry, songwriting, and regional identity that define Turquoise Steel onstage. The top track, “Navajo Outlaw” (“on the dirt, on the rez, on the road, on the run”), and the latest single, “Hitchhiking Blues,” carry the band's blues foundation and rock drive.",
-  "Onstage, Turquoise Steel brings musicianship, family chemistry, and Southwest identity to festivals, listening rooms, community events, private events, and special programs, with sets from 45 to 90 minutes. Recent stages include the Crawdaddy Blues Festival, the Canyon Blues & Jazz Memorial Day Blues Festival, the Harvest Wine & Music Festival, and Bands of Enchantment at Albuquerque's KiMo Theatre."
-];
 
 const EVENT_TYPES = ["Festival", "Casino", "Venue/Bar", "Private Event", "Community/Cultural Event", "Other"];
 const BUDGET_LABEL = "Budget or fee range (optional)";
@@ -74,11 +55,11 @@ function VideoFacade({ videoId, title }) {
 }
 
 function EpkHeroMedia() {
-  if (BOOKING_VIDEO_ID) {
+  if (heroVideo.youtubeId) {
     return (
       <div className="panel panel--wide panel--video">
-        <p className="panel__eyebrow">{BOOKING_VIDEO_LABEL}</p>
-        <VideoFacade videoId={BOOKING_VIDEO_ID} title={`Turquoise Steel: ${BOOKING_VIDEO_LABEL}`} />
+        <p className="panel__eyebrow">{heroVideo.label}</p>
+        <VideoFacade videoId={heroVideo.youtubeId} title={`Turquoise Steel: ${heroVideo.label}`} />
       </div>
     );
   }

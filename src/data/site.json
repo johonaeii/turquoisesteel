@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "kicker": "Homeland era",
+    "stamp": "Navajo family blues-rock from Albuquerque",
+    "subtitle": "Turquoise Steel blends blues, rock, soul, and Southwest storytelling into a live show suited to festivals, listening rooms, community stages, and late-night sets.",
+    "pills": [
+      { "label": "Home base", "value": "Albuquerque, NM" },
+      { "label": "Sound", "value": "Blues, rock, soul, Southwest storytelling" },
+      { "label": "Live sets", "value": "45 to 90 minutes" }
+    ],
+    "release": {
+      "label": "Current release",
+      "title": "Homeland",
+      "text": "Homeland brings together desert blues, road-tested songs, and the band's roots in Navajo country."
+    },
+    "poster": {
+      "eyebrow": "Featured release",
+      "stamp": "Homeland out now",
+      "title": "A release built for long roads and live rooms.",
+      "text": "Homeland carries the band's blues foundation, rock drive, and Southwest identity into a focused set of songs."
+    },
+    "snapshot": {
+      "eyebrow": "Band snapshot",
+      "stamp": "Family-built sound with Southwest roots",
+      "facts": [
+        { "label": "Current release", "value": "Homeland" },
+        { "label": "Release date", "value": "February 20, 2026" },
+        { "label": "Routing", "value": "Southwest + regional" }
+      ]
+    }
+  },
+  "music": {
+    "feature": {
+      "eyebrow": "Homeland era",
+      "stamp": "Current release",
+      "title": "Blues grit, rock drive, and Southwest storytelling.",
+      "text": "Homeland captures the family chemistry, songwriting, and regional identity that define Turquoise Steel onstage.",
+      "tags": ["Released February 20, 2026", "Southwest blues-rock", "Turquoise grit"]
+    },
+    "featuredTracks": [
+      {
+        "eyebrow": "Top track",
+        "title": "Navajo Outlaw",
+        "description": "On the dirt, on the rez, on the road, on the run.",
+        "spotifyTrack": "https://open.spotify.com/track/7Eks90sec4CaJCiD5kK1iG",
+        "links": [
+          { "label": "Play on Spotify", "href": "https://open.spotify.com/track/7Eks90sec4CaJCiD5kK1iG" },
+          { "label": "Browse artist page", "href": "https://open.spotify.com/artist/4ULJRHYFwd02rdOecRAa00" }
+        ]
+      },
+      {
+        "eyebrow": "Latest single",
+        "title": "Hitchhiking Blues",
+        "description": "Not knowing where you're going, but knowing you'll meet dirt and rez cars.",
+        "spotifyTrack": "https://open.spotify.com/track/6yDxt1kXjggMO4TFYxQfVi",
+        "links": [
+          { "label": "Follow on Spotify", "href": "https://open.spotify.com/artist/4ULJRHYFwd02rdOecRAa00" },
+          { "label": "Save this track", "href": "https://open.spotify.com/track/6yDxt1kXjggMO4TFYxQfVi" }
+        ]
+      }
+    ]
+  },
+  "video": {
+    "eyebrow": "Latest clip",
+    "title": "Turquoise Steel live",
+    "text": "A recent performance clip showing the road-tested sound and live feel they bring to the room.",
+    "youtubeId": "DOsFYZJGd3w",
+    "playerTitle": "Turquoise Steel live video",
+    "linkLabel": "Watch Turquoise Steel live on YouTube"
+  },
+  "homeBooking": {
+    "points": [
+      "Navajo family band blending blues, rock, soul, and Southwest storytelling into a distinct live sound.",
+      "Flexible set times for festivals, listening rooms, community events, private events, and special programs.",
+      "Direct communication for availability, routing, technical details, and event coordination."
+    ],
+    "facts": [
+      { "label": "Travel", "value": "Southwest and regional routing", "pending": "travelRadius" },
+      { "label": "Set length", "value": "45 to 90 minutes" },
+      { "label": "Best fit", "value": "Festivals, listening rooms, community events" }
+    ]
+  },
+  "bookingPage": {
+    "pitch": "Navajo family blues-rock from Albuquerque: blues, rock, soul, and Southwest storytelling in a live show suited to festivals, listening rooms, community stages, and late-night sets.",
+    "heroVideo": { "youtubeId": "", "label": "Live at Bands of Enchantment" },
+    "quickFacts": [
+      { "label": "Home base", "value": "Albuquerque, NM" },
+      { "label": "Sound", "value": "Blues-rock: blues, rock, soul, and Southwest storytelling" },
+      { "label": "Best fit", "value": "Festivals, listening rooms, community stages, late-night sets" },
+      { "label": "Lineup", "pending": "lineupSize" },
+      { "label": "Set length", "value": "45 to 90 minutes" },
+      { "label": "Travel", "value": "Southwest and regional routing", "pending": "travelRadius" }
+    ],
+    "shortBio": "Turquoise Steel is a Navajo family blues-rock band from Albuquerque, New Mexico. The band blends blues, rock, soul, and Southwest storytelling into a live show suited to festivals, listening rooms, community stages, and late-night sets. Their current release, Homeland, brings together desert blues, road-tested songs, and the band's roots in Navajo country.",
+    "longBio": [
+      "Turquoise Steel is a Navajo family band from Albuquerque, New Mexico, blending blues, rock, soul, and Southwest storytelling into a distinct live sound. Their current release, Homeland, released February 20, 2026, brings together desert blues, road-tested songs, and the band's roots in Navajo country, capturing the family chemistry, songwriting, and regional identity that define Turquoise Steel onstage. The top track, “Navajo Outlaw” (“on the dirt, on the rez, on the road, on the run”), and the latest single, “Hitchhiking Blues,” carry the band's blues foundation and rock drive.",
+      "Onstage, Turquoise Steel brings musicianship, family chemistry, and Southwest identity to festivals, listening rooms, community events, private events, and special programs, with sets from 45 to 90 minutes. Recent stages include the Crawdaddy Blues Festival, the Canyon Blues & Jazz Memorial Day Blues Festival, the Harvest Wine & Music Festival, and Bands of Enchantment at Albuquerque's KiMo Theatre."
+    ]
+  }
+}

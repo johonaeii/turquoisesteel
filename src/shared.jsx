@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
+import links from "./data/links.json";
 import pastShows from "./data/past-shows.json";
+import pending from "./data/pending.json";
 
-export const ARTIST_SPOTIFY_URL = "https://open.spotify.com/artist/4ULJRHYFwd02rdOecRAa00";
-export const APPLE_MUSIC_URL = "https://music.apple.com/us/artist/turquoise-steel/1727025196";
-export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@TurquoiseSteel";
-export const YOUTUBE_LIVE_URL = "https://www.youtube.com/watch?v=DOsFYZJGd3w";
-export const CONTACT_EMAIL = "turquoisesteel505@gmail.com";
+// Profile URLs and the contact address live in src/data/links.json.
+const { profiles } = links;
+export const ARTIST_SPOTIFY_URL = profiles.spotify.url;
+export const APPLE_MUSIC_URL = profiles.appleMusic.url;
+export const YOUTUBE_CHANNEL_URL = profiles.youtube.url;
+export const BANDSINTOWN_URL = profiles.bandsintown.url;
+export const CONTACT_EMAIL = links.contactEmail;
 export const BOOKING_HREF = "/booking/";
 
 export const SIGNUP_HREF = "/#subscribe";
@@ -18,14 +22,19 @@ export const NAV_LINKS = [
   { href: SIGNUP_HREF, label: "Get updates", className: "nav__cta" }
 ];
 
-export const SOCIAL_LINKS = [
-  { href: "https://www.instagram.com/turquoise_steel", label: "Instagram" },
-  { href: YOUTUBE_CHANNEL_URL, label: "YouTube" },
-  { href: ARTIST_SPOTIFY_URL, label: "Spotify" },
-  { href: APPLE_MUSIC_URL, label: "Apple Music" }
-];
+// "Follow along" links, in the order listed in links.json.
+export const SOCIAL_LINKS = links.followAlong.map((key) => ({ href: profiles[key].url, label: profiles[key].label }));
 
-export const BANDSINTOWN_URL = "https://www.bandsintown.com/a/15599939-turquoise-steel";
+export const youtubeWatchUrl = (videoId) => `https://www.youtube.com/watch?v=${videoId}`;
+
+// Facts in site.json can name a key in src/data/pending.json: once that answer is set it replaces the fact's
+// value. Facts left without a value are hidden.
+export function resolveFacts(facts) {
+  return facts
+    .map((fact) => ({ label: fact.label, value: (fact.pending && pending[fact.pending]) || fact.value }))
+    .filter((fact) => fact.value);
+}
+
 export const BANDSINTOWN_ARTIST_ID = "id_15599939";
 export const BANDSINTOWN_API_BASE = `https://rest.bandsintown.com/artists/${BANDSINTOWN_ARTIST_ID}/events`;
 
