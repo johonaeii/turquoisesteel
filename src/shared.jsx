@@ -318,11 +318,21 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="footer__links">
-          <a href="/#music">Music</a>
-          <a href="/#shows">Shows</a>
-          <a href={BOOKING_HREF}>Booking</a>
-          <a href="/#contact">Contact</a>
+        <div className="footer__nav">
+          <div className="footer__links">
+            <a href="/#music">Music</a>
+            <a href="/#shows">Shows</a>
+            <a href={BOOKING_HREF}>Booking</a>
+            <a href="/#contact">Contact</a>
+          </div>
+
+          <div className="footer__links footer__links--social">
+            {SOCIAL_LINKS.map((social) => (
+              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
+                {social.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

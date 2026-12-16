@@ -1,11 +1,12 @@
 {
   "contactEmail": "turquoisesteel505@gmail.com",
   "profiles": {
-    "instagram": { "label": "Instagram", "url": "https://www.instagram.com/turquoise_steel" },
+    "instagram": { "label": "Instagram", "url": "https://www.instagram.com/turquoise_steel/" },
+    "facebook": { "label": "Facebook", "url": "https://www.facebook.com/profile.php?id=61563268750591" },
     "youtube": { "label": "YouTube", "url": "https://www.youtube.com/@TurquoiseSteel" },
     "spotify": { "label": "Spotify", "url": "https://open.spotify.com/artist/4ULJRHYFwd02rdOecRAa00" },
     "appleMusic": { "label": "Apple Music", "url": "https://music.apple.com/us/artist/turquoise-steel/1727025196" },
     "bandsintown": { "label": "Bandsintown", "url": "https://www.bandsintown.com/a/15599939-turquoise-steel" }
   },
-  "followAlong": ["instagram", "youtube", "spotify", "appleMusic"]
+  "followAlong": ["instagram", "facebook", "youtube", "spotify", "appleMusic"]
 }

@@ -1403,10 +1403,24 @@ section[id] {
   color: var(--muted);
 }
 
+.footer__nav {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+}
+
 .footer__links {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
+}
+
+.footer__nav .footer__links {
+  justify-content: flex-end;
+}
+
+.footer__links--social a {
+  color: var(--muted);
 }
 
 .footer__links a {
@@ -1869,6 +1883,14 @@ section[id] {
   .footer__inner {
     gap: 10px;
     padding: 24px 0;
+  }
+
+  .footer__nav {
+    justify-items: start;
+  }
+
+  .footer__nav .footer__links {
+    justify-content: flex-start;
   }
 }
 
